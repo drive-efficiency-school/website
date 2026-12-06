@@ -6,7 +6,7 @@
 
   const emit = defineEmits(['navigate'])
 
-  const version = 'v1.7.1 (26110701)'
+  const version = 'v1.7.0 (26120601)'
   const copied = ref(false)
   const currentYear = new Date().getFullYear()
 
