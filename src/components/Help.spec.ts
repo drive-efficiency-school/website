@@ -296,10 +296,13 @@ describe('Help', () => {
       expect(text).not.toContain('1=Beginner')
     })
 
-    it('lists v1.6.1 under Recently Shipped, after v1.7 and before v1.6', () => {
+    it('lists v1.6.1 under Recently Shipped, after v1.7 and v1.6.2 and before v1.6', () => {
       const text = mount(Help).text()
       expect(text).toContain('v1.6.1 (October 2026):')
       expect(text.indexOf('v1.7 (November 2026):')).toBeLessThan(
+        text.indexOf('v1.6.1 (October 2026):')
+      )
+      expect(text.indexOf('v1.6.2 (November 2026):')).toBeLessThan(
         text.indexOf('v1.6.1 (October 2026):')
       )
       expect(text.indexOf('v1.6.1 (October 2026):')).toBeLessThan(
@@ -314,11 +317,26 @@ describe('Help', () => {
       expect(text).toContain(
         'v1.7 (November 2026): optional Efficiver Pro, a monthly or annual subscription in the app'
       )
+      expect(text.indexOf('v1.7 (November 2026):')).toBeLessThan(
+        text.indexOf('v1.6.2 (November 2026):')
+      )
       expect(text).toContain(
         'only drives on duty from start to end are shared; Trends settings apply when you go back to Trends'
       )
       expect(text).toContain(
         'on Android, Minimum drive distance applies to Trends and the savings projection, and Trends settings are part of Efficiver Pro'
+      )
+    })
+
+    // v1.6.2 (the Auto-Start fix release), carried forward into 1.7: second, under v1.7.
+    it('lists v1.6.2 under v1.7 in Recently Shipped, with the Auto-Start fix', () => {
+      const text = mount(Help).text()
+      expect(text).toContain('v1.6.2 (November 2026):')
+      expect(text.indexOf('v1.6.2 (November 2026):')).toBeLessThan(
+        text.indexOf('v1.6.1 (October 2026):')
+      )
+      expect(text).toContain(
+        'Auto-Start stays ready for the next journey whichever screen you leave the app on'
       )
     })
   })

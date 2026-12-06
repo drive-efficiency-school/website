@@ -14,10 +14,12 @@ describe('Releases', () => {
     const wrapper = mount(Releases)
     const titles = wrapper.findAll('h4, .text-2xl, .text-xl').map((el) => el.text())
     expect(wrapper.text()).toContain('v1.7 — Efficiver Pro')
-    expect(wrapper.text().indexOf('v1.7 — ')).toBeLessThan(wrapper.text().indexOf('v1.6.1 — '))
+    expect(wrapper.text()).toContain('v1.6.2 — Auto-Start fixes')
+    expect(wrapper.text().indexOf('v1.7 — ')).toBeLessThan(wrapper.text().indexOf('v1.6.2 — '))
     expect(wrapper.text()).toContain('v1.6.1 — A fairer Efficiency Score')
     expect(wrapper.text()).toContain('v1.6 — Trustworthy trips and savings')
     expect(wrapper.text()).toContain('v1.5 — Converged Trends, AidOps Edge')
+    expect(wrapper.text().indexOf('v1.6.2 — ')).toBeLessThan(wrapper.text().indexOf('v1.6.1 — '))
     expect(wrapper.text().indexOf('v1.6.1 — ')).toBeLessThan(wrapper.text().indexOf('v1.6 — '))
     expect(wrapper.text().indexOf('v1.6 — ')).toBeLessThan(wrapper.text().indexOf('v1.5 — '))
     expect(wrapper.text()).toContain('v1.4 (iPhone)')
@@ -32,6 +34,7 @@ describe('Releases', () => {
   it('badges v1.7 as CURRENT, always expanded (no <details> wrapper)', () => {
     const wrapper = mount(Releases)
     expect(wrapper.text()).toContain('CURRENT — v1.7')
+    expect(wrapper.text()).not.toContain('CURRENT — v1.6.2')
     expect(wrapper.text()).not.toContain('CURRENT — v1.6.1')
     // The current card must not sit inside a <details>: it should be visible
     // without any interaction, unlike every older version.
@@ -40,7 +43,12 @@ describe('Releases', () => {
       .find((el) => el.text().includes('v1.7 — Efficiver Pro'))
     expect(current).toBeDefined()
     expect(current?.element.tagName).not.toBe('DETAILS')
-    // v1.6.1 is history now, collapsed like every older version.
+    // v1.6.2 and v1.6.1 are history now, collapsed like every older version (1.6.2 had kept
+    // the v1.6.1 score card open; 1.7 is a feature release, so it collapses too).
+    const v162 = wrapper
+      .findAll('.container > *')
+      .find((el) => el.text().includes('v1.6.2 — Auto-Start fixes'))
+    expect(v162?.element.tagName).toBe('DETAILS')
     const v161 = wrapper
       .findAll('.container > *')
       .find((el) => el.text().includes('v1.6.1 — A fairer Efficiency Score'))
@@ -50,7 +58,7 @@ describe('Releases', () => {
   it('collapses every older version by default', () => {
     const wrapper = mount(Releases)
     const detailsEls = wrapper.findAll('details')
-    expect(detailsEls).toHaveLength(9) // v1.6.1, v1.6, v1.5, v1.4, v1.3, v1.2, v1.1, v1.0.1, v1.0
+    expect(detailsEls).toHaveLength(10) // v1.6.2, v1.6.1, v1.6, v1.5, v1.4, v1.3, v1.2, v1.1, v1.0.1, v1.0
     detailsEls.forEach((d) => expect(d.attributes('open')).toBeUndefined())
   })
 
@@ -97,6 +105,32 @@ describe('Releases', () => {
       const text = mount(Releases).text()
       expect(text).toContain('Route maps draw only trusted GPS positions')
       expect(text).toContain('The live idle count now adds up every 30-second idle period')
+    })
+
+    // v1.6.2 (docs analysis/Efficiver_AutoStart_RCA_1.6.2_v1.3.md): what the code change does,
+    // in plain words. The iPhone "location paused while parked" change is deliberately not
+    // claimed: it has only ever met an injected pause.
+    it('states the v1.6.2 Auto-Start fixes, and that the score is unchanged', () => {
+      const card = mount(Releases)
+        .findAll('.container > *')
+        .find((el) => el.text().includes('v1.6.2 — Auto-Start fixes'))
+      const text = card?.text() ?? ''
+      expect(text).toContain('November 2026')
+      expect(text).toContain('fixes Auto-Start missing journeys after the first one')
+      expect(text).toContain('The Efficiency Score is unchanged')
+      expect(text).toContain('Auto-Start now stays ready whichever screen you leave the app on')
+      expect(text).toContain('switched Auto-Start off until you opened the app again')
+      expect(text).toContain('gets ready for your next journey straight away')
+      expect(text).toContain('no longer waits for a very precise GPS position')
+      expect(text).not.toMatch(/paused/i)
+    })
+
+    it('labels the iPhone-only v1.6.2 changes as iPhone', () => {
+      const text = mount(Releases).text()
+      expect(text).toContain(
+        'On iPhone, Auto-Start comes back by itself when Location is set to Always again'
+      )
+      expect(text).toContain('a drive you have minimized now stops automatically when you park')
     })
 
     // v1.6.1 truth sheet (ADR-200 revision 6).
