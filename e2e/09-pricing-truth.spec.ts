@@ -13,7 +13,11 @@ import { test, expect } from '@playwright/test'
  *     §2    Tier 3/4 billing is RazorPay — "no IAP anywhere in this tier" — so a
  *           per-seat "/user/year" price misrepresents the channel.
  *   docs/Pricing/Efficiver_Pricing_Matrix_v3.0.csv
- *           trial_enabled=false on all 175 rows (approved_on 2026-07-14).
+ *           trial_enabled=false on all 175 rows (approved_on 2026-07-14). SUPERSEDED for the
+ *           trial: the owner's 15 Dec ruling (plan v1.21 §1b Q16+17) puts a 14-day trial in
+ *           1.7.0, and price file v3.2 (plan step 1.22) sets trial_enabled=true on all 175.
+ *   The Pro card's list is no longer Brief §5's: since step 1.20 it is the five features both
+ *   apps sell (plan §1b Q18 a). Brief v2.1 catches up at step 1.22.
  *
  * THE FLIP (1.7.0, plan item H, owner-approved 2026-11-06): both apps now sell Pro
  * in-app (StoreKit 2 / Play Billing), so the built site defaults to the post-billing
@@ -80,6 +84,14 @@ test.describe('Efficiver Pro is on sale in the apps (1.7, Brief §10 steps 2 and
     await expect(pro.locator('button')).toHaveCount(0)
   })
 
+  // Step 1.20 (owner-approved 16 Dec): the 2-week trial, in words, never as a price.
+  test('states the 2-week trial on the Pro card, with how to avoid paying', async ({ page }) => {
+    const pro = page.locator('section#pricing .grid > *').nth(1)
+    await expect(pro).toContainText(
+      "Where Apple or Google offers it, new subscribers get 2 weeks free, then the plan's price is charged unless they cancel at least a day before the trial ends."
+    )
+  })
+
   test('Pro quotes no price — 175 storefronts price it in the stores', async ({ page }) => {
     const pro = (await page.locator('section#pricing .grid > *').nth(1).textContent()) ?? ''
     expect(pro).not.toMatch(/[$£€₹¥]\s?\d/)
@@ -94,14 +106,6 @@ test.describe('Offers that do not exist', () => {
     await page.getByText('Fleet enquiries and joining information', { exact: true }).click()
     await page.locator('section#pricing').scrollIntoViewIfNeeded()
     await expect(page.locator('section#pricing')).toBeVisible()
-  })
-
-  test('advertises no free trial — trial_enabled=false on all 175 storefronts', async ({
-    page
-  }) => {
-    const pricing = (await page.locator('section#pricing').textContent()) ?? ''
-    expect(pricing).not.toMatch(/free trial/i)
-    expect(pricing).not.toMatch(/\d+-day/i)
   })
 
   test('quotes no per-seat price — Fleet is RazorPay, not IAP (§2)', async ({ page }) => {

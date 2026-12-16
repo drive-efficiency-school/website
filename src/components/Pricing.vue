@@ -34,8 +34,11 @@
   // Efficiver (free) · Efficiver Pro · Efficiver Fleet. §2.1: "Basic" and
   // "Full App" are CODE-level terms only and must never be customer-facing.
   //
-  // Benefit lists are the §5 Tier-1-vs-Tier-2 feature matrix verbatim in
-  // substance — NOT invented. Notably absent from Pro on purpose: idle
+  // The Pro list is the five features both apps sell, by the apps' own titles
+  // (iOS ProStoreCopy.features, Android ProStoreCopy.FEATURES; plan §1b Q18 a, step
+  // 1.20, owner-approved 2026-12-16). Brief §5's Tier-1-vs-Tier-2 matrix was the
+  // source until then; Brief v2.1 catches up at plan step 1.22. The free card says what
+  // both apps give free: neither limits trip history or the estimates (step 1.20 F2). Notably absent from Pro on purpose: idle
   // detection and Auto-Start, which are free in both apps
   // (DrivingPreferences.enableIdleMonitoring / DrivingDetector) and appear in
   // no §5 Pro row. Selling those as paid was the previous card's real defect.
@@ -53,23 +56,22 @@
         'Your Efficiency Score after every drive',
         'Score confidence and weak-GPS warnings',
         'Eco-driving coaching tips',
-        'Recent trip history',
-        'Fuel, cost and CO₂ estimates (preview)'
+        'Trip history',
+        'Fuel, cost and CO₂ estimates'
       ]
     },
     {
       id: 'pro',
       title: 'Efficiver Pro',
       popular: 1,
-      description: 'Depth on your own phone — trends, explanations and full history.',
+      description: 'Forecasts, patterns and savings projections from your own drives.',
       benefitList: [
         'Everything in Efficiver',
-        'Full score with explanations',
-        'Weekly and monthly trends',
-        'Extended trip history',
-        'Personalized coaching tips',
-        'Full fuel, cost and CO₂ estimates',
-        'Improvement progress and shareable summaries'
+        'Score forecasts',
+        'Driving patterns',
+        'Idle-time insights',
+        'Annual savings projection',
+        'Your full Year in Driving'
       ]
     },
     {
@@ -105,6 +107,12 @@
     return 'Talk to us'
   }
 
+  /** The 14-day trial (plan §1b Q16+17), in the one sentence the site uses wherever it names
+   * the trial (step 1.20); the Terms (§10.3) give each store's full rule. Shown only while
+   * Pro is on sale, never in the pre-billing state. */
+  const trialLine =
+    "Where Apple or Google offers it, new subscribers get 2 weeks free, then the plan's price is charged unless they cancel at least a day before the trial ends."
+
   function getPriceSubtext(id: string): string {
     if (id === 'efficiver') return 'forever'
     // No prices on the site (Brief §10 step 2): 175 storefront currencies must
@@ -126,8 +134,8 @@
     </h2>
 
     <h3 class="md:w-1/2 mx-auto text-xl text-center text-muted-foreground pb-14">
-      Efficiver is free to use. Efficiver Pro adds deeper insights and history, and Efficiver Fleet
-      covers driving for work.
+      Efficiver is free to use. Efficiver Pro adds deeper insights, and Efficiver Fleet covers
+      driving for work.
     </h3>
 
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-4">
@@ -151,6 +159,12 @@
             <span class="text-2xl font-bold">{{ getPriceLabel(id) }}</span>
             <span class="text-muted-foreground ml-1 text-sm"> {{ getPriceSubtext(id) }}</span>
           </div>
+          <p
+            v-if="id === 'pro' && !config.pricing.launchOffer"
+            class="text-sm text-muted-foreground pt-2"
+          >
+            {{ trialLine }}
+          </p>
         </CardHeader>
 
         <CardContent class="flex">

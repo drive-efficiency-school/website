@@ -3,6 +3,9 @@ import { mount } from '@vue/test-utils'
 import FAQ from './FAQ.vue'
 import { config } from '@/lib/config'
 
+const TRIAL =
+  "Where Apple or Google offers it, new subscribers get 2 weeks free, then the plan's price is charged unless they cancel at least a day before the trial ends."
+
 describe('FAQ', () => {
   it('lists all eleven questions', () => {
     // 10 numbered entries (item-1..item-10) PLUS item-gps, spliced in between
@@ -89,6 +92,12 @@ describe('FAQ', () => {
     )
     expect(text).not.toMatch(/nothing to buy|still being finalised|which is coming/i)
     expect(text).not.toContain('Yes. Efficiver')
+  })
+
+  // Step 1.20 (owner-approved 16 Dec): the one trial sentence, with how to avoid paying.
+  it('states the free trial and how to avoid paying in the pricing answer', async () => {
+    const text = await openAnswer(mount(FAQ), 'What are the pricing plans for Efficiver?')
+    expect(text).toContain(TRIAL)
   })
 
   it('expands an answer when its question is clicked', async () => {

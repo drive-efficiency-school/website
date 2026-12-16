@@ -54,15 +54,17 @@ test.describe('Privacy Policy (C1, I4, I5)', () => {
   })
 
   // 1.7.0 (release plan item I, owner-approved 2026-11-07): Efficiver Pro purchases, and how
-  // long the store notifications are kept (purpose-based; Store Front's purge is plan E1b).
+  // long the store notifications are kept: 1 year (plan v1.21 §1b Q7 a, D3; step 1.20).
+  // Store Front's purge is plan E1b.
   test('covers Efficiver Pro purchases and their retention', async ({ page }) => {
     await expect(page.getByRole('heading', { name: '5. Purchases (Efficiver Pro)' })).toBeVisible()
     const body = (await page.locator('body').textContent()) ?? ''
     expect(body).toMatch(/Efficiver never receives your name, email address or payment details/)
     expect(body).toMatch(/sends nothing about your purchase to Efficiver/)
     expect(body).toMatch(
-      /Purchase notifications from Apple and Google[\s\S]{0,40}are kept for as long as we need them/
+      /Purchase notifications from Apple and Google[\s\S]{0,40}about a subscription are deleted 1 year after the subscription ends/
     )
+    expect(body).toMatch(/kept while you own it and deleted 1 year after it is refunded or revoked/)
   })
 })
 

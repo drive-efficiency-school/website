@@ -19,6 +19,14 @@ function cards(wrapper: ReturnType<typeof mount>) {
   return wrapper.findAll('.grid > *')
 }
 
+/** A card's benefit lines (the title is an h3 too, outside these spans). */
+function benefits(card: ReturnType<typeof cards>[number]) {
+  return card.findAll('span.flex > h3').map((h) => h.text())
+}
+
+const TRIAL =
+  "Where Apple or Google offers it, new subscribers get 2 weeks free, then the plan's price is charged unless they cancel at least a day before the trial ends."
+
 describe('Pricing', () => {
   it('names all three tiers by the naming SOT - never "Basic" or "Full App"', () => {
     const wrapper = mount(Pricing)
@@ -91,6 +99,51 @@ describe('Pricing', () => {
     expect(free.classes().join(' ')).toContain('border-primary')
     expect(pro.classes().join(' ')).not.toContain('border-primary')
     expect(fleet.classes().join(' ')).not.toContain('border-primary')
+  })
+
+  // Q18 a (plan v1.21 §1b): the five features both apps sell, by the apps' own titles
+  // (iOS ProStoreCopy.features, Android ProStoreCopy.FEATURES). Step 1.20, owner-approved.
+  it('lists exactly the five Pro features the apps sell, in order', () => {
+    expect(benefits(cards(mount(Pricing))[1])).toEqual([
+      'Everything in Efficiver',
+      'Score forecasts',
+      'Driving patterns',
+      'Idle-time insights',
+      'Annual savings projection',
+      'Your full Year in Driving'
+    ])
+  })
+
+  it('describes Pro by what it adds, with no savings promise', () => {
+    const pro = cards(mount(Pricing))[1]
+    expect(pro.text()).toContain(
+      'Forecasts, patterns and savings projections from your own drives.'
+    )
+    expect(pro.text()).not.toMatch(/what it saves you|full history|explanations/)
+  })
+
+  // Neither app limits trip history or the estimates for free users (step 1.20, F2).
+  it('lists trip history and the estimates on the free card, as both apps give them free', () => {
+    const free = cards(mount(Pricing))[0]
+    expect(benefits(free)).toContain('Trip history')
+    expect(benefits(free)).toContain('Fuel, cost and CO₂ estimates')
+    expect(free.text()).not.toMatch(/preview|Recent trip history/)
+  })
+
+  it('states the free trial on the Pro card while Pro is on sale', () => {
+    config.pricing.launchOffer = false
+    expect(cards(mount(Pricing))[1].text()).toContain(TRIAL)
+  })
+
+  it('shows no trial line before billing', () => {
+    config.pricing.launchOffer = true
+    expect(cards(mount(Pricing))[1].text()).not.toMatch(/2 weeks free|trial/i)
+  })
+
+  it('names no "history" in the intro: no Pro feature is history', () => {
+    expect(mount(Pricing).get('h3').text()).toBe(
+      'Efficiver is free to use. Efficiver Pro adds deeper insights, and Efficiver Fleet covers driving for work.'
+    )
   })
 
   describe('what each button actually does', () => {

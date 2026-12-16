@@ -3,9 +3,9 @@ export const config = {
   // truth — bump the relevant entry when that page's CONTENT changes
   // (these are content-change dates, not build/deploy dates).
   lastUpdated: {
-    help: 'November 7, 2026',
-    privacy: 'November 7, 2026',
-    terms: 'November 6, 2026',
+    help: 'December 16, 2026',
+    privacy: 'December 16, 2026',
+    terms: 'December 16, 2026',
     accessibility: 'August 23, 2026'
   },
   contact: {

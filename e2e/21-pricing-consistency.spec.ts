@@ -51,9 +51,9 @@ test.describe('No surface claims every feature is free', () => {
     expect(text).not.toMatch(/nothing to buy|still being finalised|which is coming/i)
   })
 
-  // Pro is on sale since 1.7.0, but the site never hard-sells it, and there is no trial
-  // (trial_enabled=false on all 175 storefronts).
-  test('no surface hard-sells Pro or offers a free trial', async ({ page }) => {
+  // Pro is on sale since 1.7.0, but the site never hard-sells it. Since step 1.20 the site names
+  // the 2-week trial with its terms, never as a call to action.
+  test('no surface hard-sells Pro or its free trial', async ({ page }) => {
     for (const hash of ['', '#help']) {
       await page.goto(`/${hash}`)
       await page.waitForLoadState('load')

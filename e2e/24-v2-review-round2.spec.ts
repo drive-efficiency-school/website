@@ -129,7 +129,11 @@ test.describe('§3.6 Pricing and hero reconciliation', () => {
     await page.locator('section#pricing').scrollIntoViewIfNeeded()
     const p = (await page.locator('section#pricing').textContent()) ?? ''
     expect(p).not.toMatch(/Efficiver Pro adds depth/i)
-    expect(p).toMatch(/Efficiver Pro adds deeper insights and history/i)
+    // Step 1.20: no Pro feature is "history" (plan §1b Q18 a).
+    expect(p).toMatch(
+      /Efficiver Pro adds deeper insights, and Efficiver Fleet covers driving for work/i
+    )
+    expect(p).not.toMatch(/insights and history/i)
     expect(p).not.toMatch(/Efficiver Pro will add/i)
   })
 

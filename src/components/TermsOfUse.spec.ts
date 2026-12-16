@@ -24,15 +24,17 @@ describe('TermsOfUse', () => {
       '7. Changes to Terms',
       '8. Termination',
       '9. Governing Law',
-      '10. Efficiver Pro Subscriptions',
+      '10. Efficiver Pro',
       '11. Contact'
     ])
   })
 
-  describe('Efficiver Pro subscription terms (§10, App Review)', () => {
+  // §10 is titled "Efficiver Pro" since step 1.20: a lifetime code is not a subscription
+  // (plan v1.21 §1b W1, owner "yes"; wording owner-approved 16 Dec).
+  describe('Efficiver Pro terms (§10, App Review)', () => {
     function section10(wrapper: ReturnType<typeof mount>): string {
       const sections = wrapper.findAll('section')
-      const pro = sections.find((s) => s.get('h2').text() === '10. Efficiver Pro Subscriptions')
+      const pro = sections.find((s) => s.get('h2').text() === '10. Efficiver Pro')
       return pro!.text()
     }
 
@@ -40,20 +42,24 @@ describe('TermsOfUse', () => {
       const wrapper = mount(TermsOfUse)
       const licence = wrapper.findAll('section')[1].text()
       expect(licence).toContain('Personal use is free.')
-      expect(licence).toContain('Efficiver Pro is an optional paid subscription; see section 10.')
+      expect(licence).toContain(
+        'Efficiver Pro is optional, by subscription or with a lifetime code; see section 10.'
+      )
     })
 
-    it('has its eight parts in order', () => {
+    it('has its ten parts in order', () => {
       const text = section10(mount(TermsOfUse))
       const parts = [
         '10.1 What Pro is.',
         '10.2 Fees and payment.',
-        '10.3 Automatic renewal.',
-        '10.4 Cancellation.',
-        '10.5 Refunds.',
-        '10.6 Price changes.',
-        '10.7 Your devices.',
-        '10.8 Your rights.'
+        '10.3 Free trial.',
+        '10.4 Automatic renewal.',
+        '10.5 Cancellation.',
+        '10.6 Refunds.',
+        '10.7 Price changes.',
+        '10.8 Efficiver Pro Lifetime.',
+        '10.9 Your devices.',
+        '10.10 Your rights.'
       ]
       const positions = parts.map((p) => text.indexOf(p))
       expect(positions.every((p) => p >= 0)).toBe(true)
@@ -116,7 +122,9 @@ describe('TermsOfUse', () => {
 
     it('warns that Pro does not cross stores — there is no Efficiver account', () => {
       const text = section10(mount(TermsOfUse))
-      expect(text).toContain('works only in the iPhone and iPad App')
+      expect(text).toContain(
+        'A subscription bought, or a Lifetime code redeemed, through the App Store works only in the iPhone and iPad App'
+      )
       expect(text).toContain('works only in the Android App')
       expect(text).toContain('use Restore Purchases')
     })
@@ -127,11 +135,68 @@ describe('TermsOfUse', () => {
       )
     })
 
-    it('offers no free trial and quotes no price — trials are not planned, prices come from the store', () => {
+    // W1 (owner "yes"): the 14-day trial ships in 1.7.0. Each store's own rule: Apple, cancel
+    // at least 24 hours before the trial ends (Media Services Terms §I); Google, before it ends,
+    // Pro stays on to its end, and a temporary payment check ("About subscriptions").
+    it('states the 2-week free trial, when it turns paid and how to avoid paying, per store', () => {
       const text = section10(mount(TermsOfUse))
-      expect(text).not.toMatch(/free trial/i)
-      expect(text).not.toMatch(/\d+-day/i)
+      expect(text).toContain(
+        'a new subscriber can start either plan with a free trial of 2 weeks (14 days)'
+      )
+      expect(text).toContain('its first payment is taken as described in 10.4')
+      expect(text).toContain(
+        'cancel at least 24 hours before the trial ends on the App Store, or before the trial ends on Google Play'
+      )
+      expect(text).toContain(
+        'Google Play may check your payment method with a temporary hold or charge, which it later reverses or refunds'
+      )
+      expect(text).toContain(
+        'On Google Play, if you cancel during the trial, Pro stays on until the trial ends.'
+      )
+      expect(text).toContain('Apple gives each person one free trial of Efficiver Pro')
+      expect(text).toContain(
+        'In some countries a trial is not offered with every payment method, and the store may ask you to agree to the price before the trial turns into a paid plan; if you do not agree, the subscription ends with the trial.'
+      )
+      expect(text).toContain('only to people who have not had an Efficiver Pro subscription before')
+      // No promise the stores do not make: Apple's pages say nothing about Pro after a cancel.
+      expect(text).not.toMatch(/On the App Store, if you cancel during the trial/)
+      // Prices come from the stores.
       expect(text).not.toMatch(/[$£€₹]\s?\d/)
+    })
+
+    // Lifetime coupon design v1.4 (plan §1b O1 a: code only; O2 a: one code per driver). The
+    // iPhone paywall's Redeem Code is unproven for a lifetime code until step 5.1, so only
+    // Settings and the stores are named.
+    // Renumbering §10 is the edit that breaks silently: every cross-reference is pinned.
+    it('keeps every §10 cross-reference pointing at the right part', () => {
+      const text = section10(mount(TermsOfUse))
+      expect(text).toContain(
+        'which new subscribers can start with a free trial (10.3), or with an Efficiver Pro Lifetime code (10.8).'
+      )
+      expect(text).toContain('its first payment is taken as described in 10.4')
+      expect(text).toContain('(10.5 shows how)')
+      expect(text).toContain('or earlier on Google Play as described in 10.4.')
+      expect(text).toContain('During a free trial, see 10.3.')
+      expect(text).toContain('cancel it yourself (10.5) if you no longer need it.')
+    })
+
+    it('states the lifetime code terms', () => {
+      const text = section10(mount(TermsOfUse))
+      expect(text).toContain('It is not sold in the App.')
+      expect(text).toContain(
+        'Each code is for one person, can be used once, and must be redeemed by the date given with it.'
+      )
+      expect(text).toContain('Settings → Efficiver Pro → Redeem Code')
+      expect(text).toContain(
+        'It costs nothing to redeem, it never renews, and the Pro it gives does not expire.'
+      )
+      expect(text).toContain('It cannot be shared through Family Sharing.')
+      expect(text).toContain('If Apple or Google refunds or revokes it, that Pro ends.')
+      expect(text).toContain('open the Android App within three days')
+      expect(text).toContain(
+        'Redeeming a code does not cancel a subscription or free trial you already have'
+      )
+      expect(text).not.toContain('Efficiver Pro screen')
     })
   })
 
