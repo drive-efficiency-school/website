@@ -43,7 +43,8 @@ import { test, expect } from '@playwright/test'
 test.describe('Privacy Policy: location history (N2)', () => {
   test('does not deny storing route history', async ({ page }) => {
     await page.goto('/#privacy')
-    await expect(page.getByText('Privacy Policy', { exact: false }).first()).toBeVisible()
+    // The H1, not the footer link that every page shows (02-legal:18-22; race shown 2026-12-16).
+    await expect(page.getByText('Privacy Policy for Efficiver').first()).toBeVisible()
     const body = (await page.locator('body').textContent()) ?? ''
     expect(body).not.toMatch(/No location history beyond the active drive session/i)
     // The true version of the claim must survive.

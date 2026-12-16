@@ -80,10 +80,10 @@ describe('Releases', () => {
         'Optional Efficiver Pro adds score forecasts, driving patterns, idle-time insights, an annual savings projection and your full Year in Driving.'
       )
       expect(text).toContain(
-        'Choose a monthly or annual subscription in the app. Drives, scores and voice coaching stay free.'
+        "Choose a monthly or annual subscription in the app. Where Apple or Google offers it, new subscribers get 2 weeks free, then the plan's price is charged unless they cancel at least a day before the trial ends. Drives, scores and voice coaching stay free."
       )
       expect(text).toContain(
-        'Settings → Efficiver Pro shows your subscription and lets you manage it, request a refund or restore your purchases. If a renewal payment fails, it tells you there too.'
+        'Settings → Efficiver Pro shows your subscription and lets you manage it, request a refund, restore your purchases or redeem a code. If a renewal payment fails, it tells you there too.'
       )
       // A renewal date is iPhone-only (Play's client gives none) — the shared card never claims it.
       expect(text).not.toMatch(/when it renews/)

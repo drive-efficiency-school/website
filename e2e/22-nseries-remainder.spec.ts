@@ -27,7 +27,8 @@ import { test, expect } from '@playwright/test'
 test.describe('Terms cover the fleet product they ship (N4)', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/#terms')
-    await expect(page.getByText('Terms of Use', { exact: false }).first()).toBeVisible()
+    // The H1, not the footer link that every page shows (02-legal:18-22; race shown 2026-12-16).
+    await expect(page.getByText('Terms of Use for Efficiver').first()).toBeVisible()
   })
 
   test('does not forbid the fleet feature the app ships', async ({ page }) => {
@@ -47,7 +48,8 @@ test.describe('Terms cover the fleet product they ship (N4)', () => {
 test.describe("Children's privacy states one rule per threshold (N12)", () => {
   test('distinguishes the age rating from the collection rule', async ({ page }) => {
     await page.goto('/#privacy')
-    await expect(page.getByText('Privacy Policy', { exact: false }).first()).toBeVisible()
+    // The H1, not the footer link that every page shows (02-legal:18-22; race shown 2026-12-16).
+    await expect(page.getByText('Privacy Policy for Efficiver').first()).toBeVisible()
     const body = (await page.locator('body').textContent()) ?? ''
     expect(body).not.toMatch(/intended for users aged 17 and over\. We do not knowingly/i)
     expect(body).toMatch(/age rating|rated 17/i)

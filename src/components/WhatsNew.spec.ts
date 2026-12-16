@@ -65,16 +65,18 @@ describe('WhatsNew', () => {
     expect(wrapper.findComponent(Users).exists()).toBe(true)
   })
 
-  it('states Pro as optional, its five features, and what stays free (T1, T4)', () => {
+  // T1 and T2 gained the trial and Redeem Code at step 1.20 (owner-approved 16 Dec); the store
+  // notes catch up at step 1.21.
+  it('states Pro as optional, its five features, the trial and what stays free (T1, T4)', () => {
     expect(mount(WhatsNew).text()).toContain(
-      'Optional Efficiver Pro adds score forecasts, driving patterns, idle-time insights, an annual savings projection and your full Year in Driving. Choose a monthly or annual subscription in the app. Drives, scores and voice coaching stay free.'
+      "Optional Efficiver Pro adds score forecasts, driving patterns, idle-time insights, an annual savings projection and your full Year in Driving. Choose a monthly or annual subscription in the app. Where Apple or Google offers it, new subscribers get 2 weeks free, then the plan's price is charged unless they cancel at least a day before the trial ends. Drives, scores and voice coaching stay free."
     )
   })
 
   it('names what Settings → Efficiver Pro offers on both platforms (T2, T3)', () => {
     const text = mount(WhatsNew).text()
     expect(text).toContain(
-      'Settings → Efficiver Pro shows your subscription and lets you manage it, request a refund or restore your purchases.'
+      'Settings → Efficiver Pro shows your subscription and lets you manage it, request a refund, restore your purchases or redeem a code.'
     )
     expect(text).toContain('If a renewal payment fails, it tells you there too.')
     // A renewal date is iPhone-only (Play's client gives none) — never claimed here.

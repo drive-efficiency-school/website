@@ -33,7 +33,8 @@ import { test, expect } from '@playwright/test'
 test.describe('Privacy Policy states the real iCloud default', () => {
   test.beforeEach(async ({ page }) => {
     await page.goto('/#privacy')
-    await expect(page.getByText('Privacy Policy', { exact: false }).first()).toBeVisible()
+    // The H1, not the footer link that every page shows (02-legal:18-22; race shown 2026-12-16).
+    await expect(page.getByText('Privacy Policy for Efficiver').first()).toBeVisible()
   })
 
   test('never calls sync optional or off by default', async ({ page }) => {

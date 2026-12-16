@@ -48,8 +48,8 @@
             you submitted them.
           </li>
           <li>
-            If you buy Efficiver Pro, Apple or Google tells us your subscription's status — never
-            your name, email or card details (section 5).
+            If you buy Efficiver Pro or redeem an Efficiver Pro code, Apple or Google tells us its
+            status — never your name, email or card details (section 5).
           </li>
           <li>
             We never sell, rent, or trade your personal information. Beyond your own fleet if you
@@ -370,22 +370,26 @@
 
     <!-- Section 5: Purchases (1.7.0, plan item I, owner-approved 2026-11-07, D3). What Store Front
          keeps is exactly store_events + entitlements (store-fullstack face-backend): price and
-         currency come only from Apple's notification; the apps send nothing about purchases. -->
+         currency come only from Apple's notification; the apps send nothing about purchases. Step
+         1.20 (owner-approved 2026-12-16): free trials and lifetime codes (plan §1b D3). -->
     <section class="mb-8">
       <h2 class="text-2xl font-semibold mb-4">5. Purchases (Efficiver Pro)</h2>
       <div class="opacity-80">
         <p>
-          Efficiver Pro is sold through the Apple App Store and Google Play. Apple or Google takes
-          the payment; Efficiver never receives your name, email address or payment details.
+          Efficiver Pro is sold through the Apple App Store and Google Play, and Efficiver Pro
+          Lifetime codes are redeemed there too. Apple or Google takes the payment; Efficiver never
+          receives your name, email address or payment details.
         </p>
         <p class="mt-2">
-          When you subscribe, renew, cancel or get a refund, Apple or Google sends Efficiver a
-          notification of the subscription's status. We keep the product and plan, the status, the
-          purchase, renewal or expiry dates, the storefront country, whether it was a test purchase,
-          the price and currency (from Apple), and a transaction or purchase reference that
-          identifies the subscription, not you. We use this only to support subscribers, for example
-          with refund or restore questions, and to report on Efficiver Pro. It is never sold or used
-          for advertising, and it is not linked to your drives, your device or a fleet.
+          When you start a subscription or a free trial, renew, cancel or get a refund, or when an
+          Efficiver Pro Lifetime code is redeemed or the purchase is refunded or revoked, Apple or
+          Google sends Efficiver a notification of its status. We keep the product and plan, the
+          status, the purchase, renewal or expiry dates, the storefront country, whether it was a
+          test purchase, the price and currency (from Apple), and a transaction or purchase
+          reference that identifies the purchase, not you. We use this only to support Efficiver Pro
+          users, for example with refund or restore questions, and to report on Efficiver Pro. It is
+          never sold or used for advertising, and it is not linked to your drives, your device or a
+          fleet.
         </p>
         <p class="mt-2">
           The app decides whether Pro is on by asking the App Store or Google Play on your phone; it
@@ -454,12 +458,15 @@
             Unsubscribing from the newsletter stops future emails immediately, but does not by
             itself delete your subscriber record — email us if you want that removed too.
           </li>
-          <!-- Purpose-based, the industry form (owner-approved 2026-11-07). Store Front's purge
-               must be live before E2 switches notifications on (release plan v1.7). -->
+          <!-- 1 year (plan v1.21 §1b Q7 a, from the DPDP Rules 2025 Rule 8(3); D3 for lifetime and for notices with no purchase), wording owner-approved 2026-12-16 (step 1.20). Store Front's purge (plan E1b) must be live before E2 switches notifications on. -->
           <li>
-            <strong>Purchase notifications from Apple and Google</strong> (section 5) are kept for
-            as long as we need them to manage and support the subscription, for example refund or
-            restore questions, and to meet our legal obligations. Then they are deleted.
+            <strong>Purchase notifications from Apple and Google</strong> (section 5) about a
+            subscription are deleted 1 year after the subscription ends. Those about an Efficiver
+            Pro Lifetime purchase are kept while you own it and deleted 1 year after it is refunded
+            or revoked. Notifications that relate to no purchase, such as the stores' test
+            notifications, are deleted 1 year after they arrive. We keep them for that year to
+            support you, for example with refund or restore questions, and to meet our legal
+            obligations; a law may require us to keep some of them longer.
           </li>
         </ul>
       </div>

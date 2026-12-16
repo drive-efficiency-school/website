@@ -3,6 +3,9 @@ import { mount } from '@vue/test-utils'
 import Help from './Help.vue'
 import { config } from '@/lib/config'
 
+const TRIAL =
+  "Where Apple or Google offers it, new subscribers get 2 weeks free, then the plan's price is charged unless they cancel at least a day before the trial ends."
+
 describe('Help', () => {
   it('shows the content-change date from the shared config', () => {
     const wrapper = mount(Help)
@@ -174,6 +177,20 @@ describe('Help', () => {
         'The full Year Recap, Smart Forecast, and idle lever are part of optional Efficiver Pro; the AI coaching uses Apple Intelligence where available.'
       )
       expect(text).not.toMatch(/coming soon/i)
+    })
+
+    // Step 1.20 (owner-approved 16 Dec): the one trial sentence, as in the FAQ.
+    it('states the free trial in "Is Efficiver free?"', () => {
+      const answer = mount(Help)
+        .findAll('dd')
+        .find((dd) => dd.text().startsWith('Yes. Efficiver is free'))!
+      expect(answer.text()).toContain(TRIAL)
+    })
+
+    it('states the trial and Redeem Code in the v1.7 Recently Shipped line', () => {
+      expect(mount(Help).text()).toContain(
+        "v1.7 (November 2026): optional Efficiver Pro, a monthly or annual subscription in the app (where Apple or Google offers it, new subscribers get 2 weeks free, then the plan's price is charged unless they cancel at least a day before the trial ends); Settings → Efficiver Pro to manage it, request a refund, restore purchases or redeem a code;"
+      )
     })
 
     it('drops the roadmap whose only item was Pro', () => {

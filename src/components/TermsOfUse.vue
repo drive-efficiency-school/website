@@ -29,8 +29,9 @@
         <p>
           Efficiver grants you a limited, non-exclusive, non-transferable, revocable license to
           download and use the App on your iPhone or Android device. Personal use is free. Efficiver
-          Pro is an optional paid subscription; see section 10. Using Efficiver for work — where an
-          employer receives the drives you record while on duty — is provided through
+          Pro is optional, by subscription or with a lifetime code; see section 10. Using Efficiver
+          for work — where an employer receives the drives you record while on duty — is provided
+          through
           <strong>Efficiver Fleet</strong>, under that fleet's agreement with Efficiver; see section
           3 of our <a href="#privacy" class="underline">Privacy Policy</a>. You may not:
         </p>
@@ -173,18 +174,23 @@
       </div>
     </section>
 
-    <!-- Section 10: Efficiver Pro Subscriptions (1.7.0, plan item H). App Review needs the
+    <!-- Section 10: Efficiver Pro (1.7.0, plan item H; retitled at step 1.20, since a lifetime
+         code is not a subscription). 10.3 Free trial and 10.8 Efficiver Pro Lifetime added at
+         step 1.20 (wording owner-approved 2026-12-16): each store's own trial rule (Apple Media
+         Services Terms §I; Google "Subscribe to services or content" and "About subscriptions")
+         and the lifetime coupon design v1.4. App Review needs the
          subscription terms here — both apps' paywalls link to this page. Wording owner-approved
          2026-11-06, from Apple's Media Services Terms, Google Play's subscription and price-change
          pages, and what both apps do (ProStoreCopy, ProEntitlementStore / PlayBillingEntitlementSource). -->
     <section class="mb-8">
-      <h2 class="text-2xl font-semibold mb-4">10. Efficiver Pro Subscriptions</h2>
+      <h2 class="text-2xl font-semibold mb-4">10. Efficiver Pro</h2>
       <div class="opacity-80 space-y-4">
         <p>
-          <strong>10.1 What Pro is.</strong> Efficiver Pro is an optional, automatically renewing
-          subscription. It adds score forecasts, driving patterns, idle-time insights, an annual
-          savings projection and your full Year in Driving. Drives, scores and voice coaching stay
-          free without Pro.
+          <strong>10.1 What Pro is.</strong> Efficiver Pro is optional. It adds score forecasts,
+          driving patterns, idle-time insights, an annual savings projection and your full Year in
+          Driving. Drives, scores and voice coaching stay free without Pro. You get Pro with a
+          monthly or annual subscription that renews automatically, which new subscribers can start
+          with a free trial (10.3), or with an Efficiver Pro Lifetime code (10.8).
         </p>
         <p>
           <strong>10.2 Fees and payment.</strong> Pro is offered as a monthly or an annual plan. You
@@ -195,7 +201,22 @@
           details.
         </p>
         <p>
-          <strong>10.3 Automatic renewal.</strong> Your subscription renews automatically at the end
+          <strong>10.3 Free trial.</strong> Where Apple or Google offers it, a new subscriber can
+          start either plan with a free trial of 2 weeks (14 days). The store shows the trial and
+          the price that follows it before you confirm. The trial itself costs nothing; Google Play
+          may check your payment method with a temporary hold or charge, which it later reverses or
+          refunds. When the trial ends, the plan you chose starts: its first payment is taken as
+          described in 10.4, and it then renews. To pay nothing, cancel at least 24 hours before the
+          trial ends on the App Store, or before the trial ends on Google Play (10.5 shows how). On
+          Google Play, if you cancel during the trial, Pro stays on until the trial ends. Apple and
+          Google decide who can have a trial: Apple gives each person one free trial of Efficiver
+          Pro, and Google Play offers it only to people who have not had an Efficiver Pro
+          subscription before. In some countries a trial is not offered with every payment method,
+          and the store may ask you to agree to the price before the trial turns into a paid plan;
+          if you do not agree, the subscription ends with the trial.
+        </p>
+        <p>
+          <strong>10.4 Automatic renewal.</strong> Your subscription renews automatically at the end
           of each monthly or annual period, and the price of the next period is charged to your
           Apple Account or Google Account, until you cancel. Apple charges no more than 24 hours
           before the next period starts. Google Play may authorise the payment up to 48 hours
@@ -203,9 +224,9 @@
         </p>
         <div>
           <p>
-            <strong>10.4 Cancellation.</strong> You can cancel at any time. To avoid being charged
+            <strong>10.5 Cancellation.</strong> You can cancel at any time. To avoid being charged
             for the next period, cancel at least 24 hours before the current period ends, or earlier
-            on Google Play as described in 10.3.
+            on Google Play as described in 10.4.
           </p>
           <ul class="list-disc pl-6 mt-2 space-y-2">
             <li>
@@ -220,30 +241,42 @@
           </ul>
           <p class="mt-2">
             Deleting the App does not cancel your subscription. When you cancel, Pro stays on until
-            the end of the period you have already paid for, and you are not charged again.
+            the end of the period you have already paid for, and you are not charged again. During a
+            free trial, see 10.3.
           </p>
         </div>
         <p>
-          <strong>10.5 Refunds.</strong> Refunds for purchases made through the App Store are
+          <strong>10.6 Refunds.</strong> Refunds for purchases made through the App Store are
           handled by Apple under Apple's policies. Refunds for purchases made through Google Play
           are handled under Google Play's policies. You can request one in the App under Settings →
           Efficiver Pro → Request a Refund. Except where the law requires otherwise, Efficiver does
           not give refunds or credits for a partly used period. If a refund is granted, Pro ends.
         </p>
         <p>
-          <strong>10.6 Price changes.</strong> Efficiver may change the price of Pro. A new price
+          <strong>10.7 Price changes.</strong> Efficiver may change the price of Pro. A new price
           applies to an existing subscription only from a later renewal, and only after Apple or
           Google has told you about it. Where their rules or the law require it, it also applies
           only after you have agreed to it. If you do not agree, your subscription ends when the
           current period ends.
         </p>
         <p>
-          <strong>10.7 Your devices.</strong> A subscription bought through the App Store works only
-          in the iPhone and iPad App, and one bought through Google Play works only in the Android
-          App. On a new device, use Restore Purchases.
+          <strong>10.8 Efficiver Pro Lifetime.</strong> Efficiver may give a driver Efficiver Pro
+          Lifetime as a code. It is not sold in the App. Each code is for one person, can be used
+          once, and must be redeemed by the date given with it. Redeem it in the App under Settings
+          → Efficiver Pro → Redeem Code, or in the App Store or Google Play. It costs nothing to
+          redeem, it never renews, and the Pro it gives does not expire. It cannot be shared through
+          Family Sharing. If Apple or Google refunds or revokes it, that Pro ends. After redeeming a
+          code on Google Play, open the Android App within three days; otherwise Google Play cancels
+          the purchase. Redeeming a code does not cancel a subscription or free trial you already
+          have: cancel it yourself (10.5) if you no longer need it.
         </p>
         <p>
-          <strong>10.8 Your rights.</strong> Nothing in this section limits any rights you have
+          <strong>10.9 Your devices.</strong> A subscription bought, or a Lifetime code redeemed,
+          through the App Store works only in the iPhone and iPad App, and one through Google Play
+          works only in the Android App. On a new device, use Restore Purchases.
+        </p>
+        <p>
+          <strong>10.10 Your rights.</strong> Nothing in this section limits any rights you have
           under the consumer laws of your country.
         </p>
       </div>

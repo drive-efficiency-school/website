@@ -40,7 +40,9 @@
     </div>
 
     <!-- v1.7 — every sentence comes from the owner-approved 1.7 truth sheet (T1–T8, release
-         plan item I, 2026-11-07), the same text as the App Store and Play notes. "November 2026"
+         plan item I, 2026-11-07), the same text as the App Store and Play notes. Step 1.20
+         (owner-approved 2026-12-16) added the trial to T1 and Redeem Code to T2; the store
+         notes catch up at plan step 1.21. "November 2026"
          is provisional: plan K step 6 rechecks the month at the prod deploy. -->
     <Card class="mb-6 border-2 border-primary/30 shadow-md">
       <CardHeader>
@@ -65,7 +67,9 @@
             <p class="text-muted-foreground">
               Optional Efficiver Pro adds score forecasts, driving patterns, idle-time insights, an
               annual savings projection and your full Year in Driving. Choose a monthly or annual
-              subscription in the app. Drives, scores and voice coaching stay free.
+              subscription in the app. Where Apple or Google offers it, new subscribers get 2 weeks
+              free, then the plan's price is charged unless they cancel at least a day before the
+              trial ends. Drives, scores and voice coaching stay free.
             </p>
           </div>
         </div>
@@ -78,7 +82,8 @@
             <h4 class="font-semibold text-lg mb-1">Efficiver Pro in Settings</h4>
             <p class="text-muted-foreground">
               Settings → Efficiver Pro shows your subscription and lets you manage it, request a
-              refund or restore your purchases. If a renewal payment fails, it tells you there too.
+              refund, restore your purchases or redeem a code. If a renewal payment fails, it tells
+              you there too.
             </p>
           </div>
         </div>

@@ -46,16 +46,16 @@ describe('PrivacyPolicy', () => {
       expect(text).toContain('Efficiver never receives your name, email address or payment details')
     })
 
-    it('lists exactly what the store notifications give us, and that it identifies the subscription', () => {
+    it('lists exactly what the store notifications give us, and that it identifies the purchase', () => {
       const text = section5(mount(PrivacyPolicy))
       expect(text).toContain(
-        'We keep the product and plan, the status, the purchase, renewal or expiry dates, the storefront country, whether it was a test purchase, the price and currency (from Apple), and a transaction or purchase reference that identifies the subscription, not you.'
+        'We keep the product and plan, the status, the purchase, renewal or expiry dates, the storefront country, whether it was a test purchase, the price and currency (from Apple), and a transaction or purchase reference that identifies the purchase, not you.'
       )
     })
 
     it('limits the use, rules out selling and advertising, and keeps it apart from drives and fleets', () => {
       const text = section5(mount(PrivacyPolicy))
-      expect(text).toContain('We use this only to support subscribers')
+      expect(text).toContain('We use this only to support Efficiver Pro users')
       expect(text).toContain('It is never sold or used for advertising')
       expect(text).toContain('it is not linked to your drives, your device or a fleet')
     })
@@ -68,14 +68,36 @@ describe('PrivacyPolicy', () => {
 
     it('points to §5 from the Summary', () => {
       expect(mount(PrivacyPolicy).text()).toContain(
-        "If you buy Efficiver Pro, Apple or Google tells us your subscription's status — never your name, email or card details (section 5)."
+        'If you buy Efficiver Pro or redeem an Efficiver Pro code, Apple or Google tells us its status — never your name, email or card details (section 5).'
       )
     })
 
-    it('keeps purchase notifications only as long as needed, then deletes them (§7)', () => {
-      expect(mount(PrivacyPolicy).text()).toMatch(
-        /Purchase notifications from Apple and Google\s*\(section 5\) are kept for as long as we need them to manage and support the subscription, for example refund or restore questions, and to meet our legal obligations\. Then they are deleted\./
+    // Step 1.20: §1b D3 adds lifetime codes; the trial adds trial notifications.
+    it('covers free trials and lifetime codes in §5', () => {
+      const text = section5(mount(PrivacyPolicy))
+      expect(text).toContain('and Efficiver Pro Lifetime codes are redeemed there too')
+      expect(text).toContain(
+        'When you start a subscription or a free trial, renew, cancel or get a refund, or when an Efficiver Pro Lifetime code is redeemed or the purchase is refunded or revoked'
       )
+    })
+
+    // Plan v1.21 §1b Q7 a (1 year after a subscription ends) and D3 (lifetime: while owned,
+    // then 1 year after a refund or revocation; notices with no purchase: 1 year after arrival).
+    it('deletes purchase notifications 1 year after the purchase ends (§7)', () => {
+      const text = mount(PrivacyPolicy).text()
+      expect(text).toMatch(
+        /Purchase notifications from Apple and Google\s*\(section 5\) about a subscription are deleted 1 year after the subscription ends\./
+      )
+      expect(text).toContain(
+        'Those about an Efficiver Pro Lifetime purchase are kept while you own it and deleted 1 year after it is refunded or revoked.'
+      )
+      expect(text).toContain(
+        "Notifications that relate to no purchase, such as the stores' test notifications, are deleted 1 year after they arrive."
+      )
+      expect(text).toContain(
+        'We keep them for that year to support you, for example with refund or restore questions, and to meet our legal obligations; a law may require us to keep some of them longer.'
+      )
+      expect(text).not.toContain('kept for as long as we need them')
     })
 
     it('keeps the cross-references pointing at the renumbered sections', () => {

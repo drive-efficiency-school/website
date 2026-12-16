@@ -735,7 +735,8 @@
             <strong>Efficiver Pro</strong> adds score forecasts, driving patterns, idle-time
             insights, an annual savings projection and your full Year in Driving. It's a monthly or
             annual subscription in the app, priced in your local currency by the App Store or Google
-            Play.
+            Play. Where Apple or Google offers it, new subscribers get 2 weeks free, then the plan's
+            price is charged unless they cancel at least a day before the trial ends.
           </dd>
 
           <dt class="font-semibold">Does Efficiver require internet?</dt>
@@ -776,13 +777,16 @@
         </p>
         <h3 class="text-xl font-semibold mt-4 mb-2">Recently Shipped</h3>
         <ul class="list-disc pl-6">
-          <!-- v1.7 (truth sheet T1–T8, owner-approved 2026-11-07). "November 2026" is
-               provisional: plan K step 6 rechecks the month at the prod deploy. -->
+          <!-- v1.7 (truth sheet T1–T8, owner-approved 2026-11-07; the trial and Redeem Code added
+               at step 1.20, owner-approved 2026-12-16). "November 2026" is provisional:
+               plan K step 6 rechecks the month at the prod deploy. -->
           <li>
             <strong>v1.7 (November 2026):</strong> optional Efficiver Pro, a monthly or annual
-            subscription in the app; Settings → Efficiver Pro to manage it, request a refund or
-            restore purchases; the Join-a-fleet consent states that only drives on duty from start
-            to end are shared; Trends settings apply when you go back to Trends; on Android, Minimum
+            subscription in the app (where Apple or Google offers it, new subscribers get 2 weeks
+            free, then the plan's price is charged unless they cancel at least a day before the
+            trial ends); Settings → Efficiver Pro to manage it, request a refund, restore purchases
+            or redeem a code; the Join-a-fleet consent states that only drives on duty from start to
+            end are shared; Trends settings apply when you go back to Trends; on Android, Minimum
             drive distance applies to Trends and the savings projection, and Trends settings are
             part of Efficiver Pro
           </li>

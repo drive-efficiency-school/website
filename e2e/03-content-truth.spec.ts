@@ -163,13 +163,17 @@ test.describe('WhatsNew section (H1, H2)', () => {
     const txt = (await page.locator('section#whats-new').textContent()) ?? ''
     expect(txt).toMatch(/Efficiver Pro \(optional\)/)
     expect(txt).toMatch(/Choose a monthly or annual subscription in the app/)
+    // Step 1.20: the trial, with how to avoid paying.
+    expect(txt).toMatch(
+      /new subscribers get 2 weeks free, then the plan's price is charged unless they cancel at least a day before the trial ends/
+    )
     expect(txt).toMatch(/Drives, scores and voice coaching stay free/)
   })
 
   test('names the Settings → Efficiver Pro page (T2, T3)', async ({ page }) => {
     const txt = (await page.locator('section#whats-new').textContent()) ?? ''
     expect(txt).toMatch(/Settings → Efficiver Pro shows your subscription/)
-    expect(txt).toMatch(/request a refund or restore your purchases/)
+    expect(txt).toMatch(/request a refund, restore your purchases or redeem a code/)
   })
 
   test('lists the Android-labelled v1.7 improvements (T7, T8)', async ({ page }) => {
