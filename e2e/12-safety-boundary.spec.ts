@@ -67,7 +67,8 @@ test.describe('The boundary sits near live-coaching content (§5.3)', () => {
 test.describe('Operational safety instructions are untouched', () => {
   test('Terms keeps its safety section and driving instructions', async ({ page }) => {
     await page.goto('/#terms')
-    await expect(page.getByText('Terms of Use', { exact: false }).first()).toBeVisible()
+    // The H1, not the footer link that every page shows (02-legal:18-22; race shown 2026-12-16).
+    await expect(page.getByText('Terms of Use for Efficiver').first()).toBeVisible()
     const body = (await page.locator('body').textContent()) ?? ''
     expect(body).toMatch(/Driving Safety/i)
     expect(body).toMatch(/NOT a navigation system/i)

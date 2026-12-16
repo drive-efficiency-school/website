@@ -44,7 +44,8 @@ test.describe('GPS accuracy disclosure (commit 01dee8e)', () => {
     // and fails (or, for a not.toMatch, passes for the wrong reason). Four tests
     // here had no barrier and were passing on timing luck. Same hazard
     // 08-platform-parity.spec.ts documents in its header.
-    await expect(page.getByText('Terms of Use', { exact: false }).first()).toBeVisible()
+    // The H1, not the footer link that every page shows (02-legal:18-22; race shown 2026-12-16).
+    await expect(page.getByText('Terms of Use for Efficiver').first()).toBeVisible()
     const body = (await page.locator('body').textContent()) ?? ''
     expect(body).toMatch(/GPS/)
     expect(body).toMatch(/Core Location|Apple's/)
