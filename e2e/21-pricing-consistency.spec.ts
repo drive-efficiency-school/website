@@ -53,13 +53,24 @@ test.describe('No surface claims every feature is free', () => {
 
   // Pro is on sale since 1.7.0, but the site never hard-sells it. Since step 1.20 the site names
   // the 2-week trial with its terms, never as a call to action.
+  // A positive barrier per page, never the load event: the views and the home sections are lazy,
+  // and an absence check against a view that has not mounted passes for the wrong reason (step
+  // 1.20 audit, 2026-12-16).
   test('no surface hard-sells Pro or its free trial', async ({ page }) => {
-    for (const hash of ['', '#help']) {
-      await page.goto(`/${hash}`)
-      await page.waitForLoadState('load')
-      const body = (await page.locator('body').textContent()) ?? ''
-      expect(body, `on /${hash}`).not.toMatch(/buy now|subscribe now|start free trial/i)
+    const HARD_SELL = /buy now|subscribe now|start free trial/i
+    await page.goto('/')
+    await expect(page.getByRole('heading', { name: /Understand your driving\./ })).toBeVisible()
+    await page.getByText('Fleet enquiries and joining information', { exact: true }).click()
+    for (const id of ['pricing', 'fleet', 'faq', 'whats-new']) {
+      await expect(page.locator(`section#${id}`)).toBeVisible()
     }
+    const home = (await page.locator('body').textContent()) ?? ''
+    expect(home, 'on /').not.toMatch(HARD_SELL)
+
+    await page.goto('/#help')
+    await expect(page.getByRole('heading', { name: 'Help & Support for Efficiver' })).toBeVisible()
+    const help = (await page.locator('body').textContent()) ?? ''
+    expect(help, 'on /#help').not.toMatch(HARD_SELL)
   })
 })
 

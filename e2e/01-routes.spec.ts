@@ -6,14 +6,18 @@ import { test, expect } from '@playwright/test'
  * privacy, accessibility, help, coming-soon, releases.
  */
 
+// Each identifier is text that ONLY the mounted view has. The navigation wordmark
+// ("Efficiver") and the footer links ("Terms of Use", "Privacy Policy", "Help & Support") are
+// on every route, so they passed before the lazy view mounted — or if it never did (step 1.20
+// audit, 2026-12-16; 08-platform-parity.spec.ts made the same fix).
 const routes: Array<{ hash: string; identifier: string }> = [
-  { hash: '', identifier: 'Efficiver' }, // Navbar wordmark always present
+  { hash: '', identifier: 'Understand your driving.' }, // the Hero heading
   // #investors intentionally absent — the route was removed (D2, findings 10/11).
   // e2e/11-traction-claims.spec.ts asserts it no longer resolves.
-  { hash: '#terms', identifier: 'Terms of Use' },
-  { hash: '#privacy', identifier: 'Privacy Policy' },
+  { hash: '#terms', identifier: 'Terms of Use for Efficiver' },
+  { hash: '#privacy', identifier: 'Privacy Policy for Efficiver' },
   { hash: '#accessibility', identifier: 'Accessibility at Efficiver' },
-  { hash: '#help', identifier: 'Help & Support' },
+  { hash: '#help', identifier: 'Help & Support for Efficiver' },
   { hash: '#coming-soon', identifier: 'Coming Soon' },
   { hash: '#releases', identifier: 'Release' }
 ]
