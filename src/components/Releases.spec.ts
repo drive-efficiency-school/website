@@ -73,7 +73,9 @@ describe('Releases', () => {
   })
 
   describe('claims that must stay accurate', () => {
-    // v1.7 truth sheet (T1–T8, owner-approved 2026-11-07), the same text as the store notes.
+    // v1.7 truth sheet (T1–T8, owner-approved 2026-11-07), with the trial and Redeem Code of
+    // step 1.20; the store notes word these differently or leave them out (owner, step 1.21,
+    // 16 Dec).
     it('states the v1.7 truths — optional Pro, the Settings page, the fleet rule, T6–T8', () => {
       const text = mount(Releases).text()
       expect(text).toContain(

@@ -40,10 +40,11 @@
     </div>
 
     <!-- v1.7 — every sentence comes from the owner-approved 1.7 truth sheet (T1–T8, release
-         plan item I, 2026-11-07), the same text as the App Store and Play notes. Step 1.20
-         (owner-approved 2026-12-16) added the trial to T1 and Redeem Code to T2; the store
-         notes catch up at plan step 1.21. "November 2026"
-         is provisional: plan K step 6 rechecks the month at the prod deploy. -->
+         plan item I, 2026-11-07). Step 1.20 (owner-approved 2026-12-16) added the trial to T1
+         and Redeem Code to T2. The store notes are not the same text (owner, step 1.21,
+         2026-12-16): the App Store note words the trial and the Settings page for iPhone and
+         adds Efficiver Pro Lifetime; the Play note has neither the trial nor redeeming a code.
+         "November 2026" is provisional: plan K step 6 rechecks the month at the prod deploy. -->
     <Card class="mb-6 border-2 border-primary/30 shadow-md">
       <CardHeader>
         <div class="flex justify-between items-baseline gap-4">
