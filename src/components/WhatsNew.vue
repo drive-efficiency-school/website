@@ -15,10 +15,11 @@
   }
 
   // v1.7 — every sentence comes from the owner-approved 1.7 truth sheet (T1–T8, release plan
-  // item I, 2026-11-07), the same text as the store notes (iOS Distribution_v1.7.0_WhatsNew.md,
-  // Android PLAY_WHATS_NEW_v1.7.0.md). Step 1.20 (owner-approved 2026-12-16) added the trial
-  // to T1 and Redeem Code to T2; the store notes catch up at plan step 1.21. The 1.6.1 cards
-  // live on Releases.
+  // item I, 2026-11-07). Step 1.20 (owner-approved 2026-12-16) added the trial to T1 and Redeem
+  // Code to T2. The store notes are not the same text (owner, step 1.21, 2026-12-16): the App
+  // Store note (iOS Distribution_v1.7.0_WhatsNew.md) words the trial and the Settings page for
+  // iPhone and adds Efficiver Pro Lifetime; the Play note (Android PLAY_WHATS_NEW_v1.7.0.md)
+  // has neither the trial nor redeeming a code. The 1.6.1 cards live on Releases.
   const flagships: Flagship[] = [
     {
       // T1, T4 — iOS 063c501/65d5a60, Android 2ce6a73/efa80c8; the five ProStoreCopy features.

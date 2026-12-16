@@ -65,8 +65,8 @@ describe('WhatsNew', () => {
     expect(wrapper.findComponent(Users).exists()).toBe(true)
   })
 
-  // T1 and T2 gained the trial and Redeem Code at step 1.20 (owner-approved 16 Dec); the store
-  // notes catch up at step 1.21.
+  // T1 and T2 gained the trial and Redeem Code at step 1.20 (owner-approved 16 Dec). The store
+  // notes word them differently or leave them out (owner, step 1.21, 16 Dec).
   it('states Pro as optional, its five features, the trial and what stays free (T1, T4)', () => {
     expect(mount(WhatsNew).text()).toContain(
       "Optional Efficiver Pro adds score forecasts, driving patterns, idle-time insights, an annual savings projection and your full Year in Driving. Choose a monthly or annual subscription in the app. Where Apple or Google offers it, new subscribers get 2 weeks free, then the plan's price is charged unless they cancel at least a day before the trial ends. Drives, scores and voice coaching stay free."
