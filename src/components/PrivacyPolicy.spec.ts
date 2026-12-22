@@ -83,13 +83,14 @@ describe('PrivacyPolicy', () => {
 
     // Plan v1.21 §1b Q7 a (1 year after a subscription ends) and D3 (lifetime: while owned,
     // then 1 year after a refund or revocation; notices with no purchase: 1 year after arrival).
+    // "or 1 year after the last notification": owner, 2026-12-22, E1b design v1.0 choice a.
     it('deletes purchase notifications 1 year after the purchase ends (§7)', () => {
       const text = mount(PrivacyPolicy).text()
       expect(text).toMatch(
-        /Purchase notifications from Apple and Google\s*\(section 5\) about a subscription are deleted 1 year after the subscription ends\./
+        /Purchase notifications from Apple and Google\s*\(section 5\) about a subscription are deleted 1 year after the subscription ends, or 1 year after the last notification about it, if that comes later\./
       )
       expect(text).toContain(
-        'Those about an Efficiver Pro Lifetime purchase are kept while you own it and deleted 1 year after it is refunded or revoked.'
+        'Those about an Efficiver Pro Lifetime purchase are kept while you own it and deleted 1 year after it is refunded or revoked, or 1 year after the last notification about it, if that comes later.'
       )
       expect(text).toContain(
         "Notifications that relate to no purchase, such as the stores' test notifications, are deleted 1 year after they arrive."
