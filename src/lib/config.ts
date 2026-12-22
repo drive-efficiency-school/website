@@ -4,7 +4,7 @@ export const config = {
   // (these are content-change dates, not build/deploy dates).
   lastUpdated: {
     help: 'December 16, 2026',
-    privacy: 'December 16, 2026',
+    privacy: 'December 22, 2026',
     terms: 'December 16, 2026',
     accessibility: 'August 23, 2026'
   },

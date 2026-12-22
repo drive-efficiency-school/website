@@ -458,15 +458,17 @@
             Unsubscribing from the newsletter stops future emails immediately, but does not by
             itself delete your subscriber record — email us if you want that removed too.
           </li>
-          <!-- 1 year (plan v1.21 §1b Q7 a, from the DPDP Rules 2025 Rule 8(3); D3 for lifetime and for notices with no purchase), wording owner-approved 2026-12-16 (step 1.20). Store Front's purge (plan E1b) must be live before E2 switches notifications on. -->
+          <!-- 1 year (plan v1.21 §1b Q7 a, from the DPDP Rules 2025 Rule 8(3); D3 for lifetime and for notices with no purchase), wording owner-approved 2026-12-16 (step 1.20); "or 1 year after the last notification about it" owner-approved 2026-12-22 (E1b design v1.0, choice a). Store Front's purge (plan E1b) must be live before E2 switches notifications on. -->
           <li>
             <strong>Purchase notifications from Apple and Google</strong> (section 5) about a
-            subscription are deleted 1 year after the subscription ends. Those about an Efficiver
-            Pro Lifetime purchase are kept while you own it and deleted 1 year after it is refunded
-            or revoked. Notifications that relate to no purchase, such as the stores' test
-            notifications, are deleted 1 year after they arrive. We keep them for that year to
-            support you, for example with refund or restore questions, and to meet our legal
-            obligations; a law may require us to keep some of them longer.
+            subscription are deleted 1 year after the subscription ends, or 1 year after the last
+            notification about it, if that comes later. Those about an Efficiver Pro Lifetime
+            purchase are kept while you own it and deleted 1 year after it is refunded or revoked,
+            or 1 year after the last notification about it, if that comes later. Notifications that
+            relate to no purchase, such as the stores' test notifications, are deleted 1 year after
+            they arrive. We keep them for that year to support you, for example with refund or
+            restore questions, and to meet our legal obligations; a law may require us to keep some
+            of them longer.
           </li>
         </ul>
       </div>
