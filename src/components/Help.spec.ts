@@ -277,7 +277,29 @@ describe('Help', () => {
       )
     })
 
-    it('lists v1.6.2 first under Recently Shipped, with the Auto-Start fix', () => {
+    it('lists v1.6.3 first under Recently Shipped, with the new start and end', () => {
+      const text = mount(Help).text().replace(/\s+/g, ' ')
+      expect(text).toContain('v1.6.3 (December 2026):')
+      expect(text.indexOf('v1.6.3 (December 2026):')).toBeLessThan(
+        text.indexOf('v1.6.2 (November 2026):')
+      )
+      expect(text).toContain('waits for more than 12 km/h (about 7 mph) and 50 metres')
+    })
+
+    // The rule the two apps share (ADR-208): the settings list and the troubleshooting answer
+    // must give the same number.
+    it('gives the 12 km/h start rule in the settings list and in troubleshooting', () => {
+      const text = mount(Help).text().replace(/\s+/g, ' ')
+      expect(text).toContain('Automatically begin tracking when you go faster than 12 km/h')
+      expect(text).toContain(
+        'A journey that never goes faster than 12 km/h (about 7 mph) has to be'
+      )
+      expect(text).toContain(
+        'stood for 2 to 5 minutes; a walk away from the parked car is left out'
+      )
+    })
+
+    it('lists v1.6.2 above v1.6.1 under Recently Shipped, with the Auto-Start fix', () => {
       const text = mount(Help).text()
       expect(text).toContain('v1.6.2 (November 2026):')
       expect(text.indexOf('v1.6.2 (November 2026):')).toBeLessThan(

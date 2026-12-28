@@ -17,8 +17,8 @@
   // v1.6.1 leads with the score (ADR-200, decision D7); the two v1.6 cards come from the
   // owner-approved truth sheet (docs/Efficiver_v1.6_Release_Tracker.md, ADR-194..199). The
   // fleet card moved into "More improvements" unchanged. The v1.5 cards live on Releases.
-  // v1.6.2 is a fix release (Auto-Start): the badge and heading carry the current version, the
-  // cards stay, and its one line leads "More improvements".
+  // v1.6.2 and v1.6.3 change Auto-Start and Auto-Stop only: the badge and heading carry the
+  // current version, the cards stay, and their lines lead "More improvements".
   const flagships: Flagship[] = [
     {
       icon: Gauge,
@@ -44,9 +44,9 @@
 <template>
   <section id="whats-new" class="container py-16 sm:py-20">
     <div class="text-center mb-12">
-      <Badge variant="default" class="mb-4 text-sm py-1.5 px-4">NEW — v1.6.2</Badge>
+      <Badge variant="default" class="mb-4 text-sm py-1.5 px-4">NEW — v1.6.3</Badge>
 
-      <h2 class="text-3xl md:text-4xl text-center font-bold mb-4">What's New in Efficiver 1.6.2</h2>
+      <h2 class="text-3xl md:text-4xl text-center font-bold mb-4">What's New in Efficiver 1.6.3</h2>
 
       <h3 class="md:w-2/3 mx-auto text-xl text-center text-muted-foreground mb-6">
         A fairer Efficiency Score that measures the fuel your driving mistakes waste, drives that
@@ -107,10 +107,15 @@
       <summary
         class="cursor-pointer font-semibold text-base list-none flex justify-between items-center"
       >
-        <span>More improvements in 1.6, 1.6.1 and 1.6.2</span>
+        <span>More improvements in 1.6 to 1.6.3</span>
         <ArrowRight class="size-4 transition-transform group-open:rotate-90" />
       </summary>
       <ul class="mt-4 space-y-2 text-muted-foreground list-disc list-inside">
+        <!-- v1.6.3 (docs Efficiver_AutoStart_Walks_And_Lost_Starts_DESIGN_v1.10.md, ADR-208). -->
+        <li>
+          New in 1.6.3: Auto-Start waits for more than walking speed, a drive counts from where you
+          pulled away, and Auto-Stop ends it where the car was parked.
+        </li>
         <!-- v1.6.2 (docs analysis/Efficiver_AutoStart_RCA_1.6.2_v1.3.md, causes 1, 2, 4). -->
         <li>
           New in 1.6.2: Auto-Start stays ready for your next journey whichever screen you leave the

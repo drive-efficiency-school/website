@@ -13,10 +13,12 @@ describe('Releases', () => {
   it('lists every version, current one first, each dated', () => {
     const wrapper = mount(Releases)
     const titles = wrapper.findAll('h4, .text-2xl, .text-xl').map((el) => el.text())
+    expect(wrapper.text()).toContain('v1.6.3 — Drives start and end where you do')
     expect(wrapper.text()).toContain('v1.6.2 — Auto-Start fixes')
     expect(wrapper.text()).toContain('v1.6.1 — A fairer Efficiency Score')
     expect(wrapper.text()).toContain('v1.6 — Trustworthy trips and savings')
     expect(wrapper.text()).toContain('v1.5 — Converged Trends, AidOps Edge')
+    expect(wrapper.text().indexOf('v1.6.3 — ')).toBeLessThan(wrapper.text().indexOf('v1.6.2 — '))
     expect(wrapper.text().indexOf('v1.6.2 — ')).toBeLessThan(wrapper.text().indexOf('v1.6.1 — '))
     expect(wrapper.text().indexOf('v1.6.1 — ')).toBeLessThan(wrapper.text().indexOf('v1.6 — '))
     expect(wrapper.text().indexOf('v1.6 — ')).toBeLessThan(wrapper.text().indexOf('v1.5 — '))
@@ -29,18 +31,23 @@ describe('Releases', () => {
     expect(titles.length).toBeGreaterThan(0)
   })
 
-  it('badges v1.6.2 as CURRENT, always expanded (no <details> wrapper)', () => {
+  it('badges v1.6.3 as CURRENT, always expanded (no <details> wrapper)', () => {
     const wrapper = mount(Releases)
-    expect(wrapper.text()).toContain('CURRENT — v1.6.2')
-    expect(wrapper.text()).not.toContain('CURRENT — v1.6.1')
+    expect(wrapper.text()).toContain('CURRENT — v1.6.3')
+    expect(wrapper.text()).not.toContain('CURRENT — v1.6.2')
     // The current card must not sit inside a <details>: it should be visible
     // without any interaction, unlike every older version.
     const current = wrapper
       .findAll('.container > *')
-      .find((el) => el.text().includes('v1.6.2 — Auto-Start fixes'))
+      .find((el) => el.text().includes('v1.6.3 — Drives start and end where you do'))
     expect(current).toBeDefined()
     expect(current?.element.tagName).not.toBe('DETAILS')
-    // v1.6.2 is a fix release: the v1.6.1 card, which explains the score every 1.6.x app
+    // v1.6.2 is history now, collapsed.
+    const v162 = wrapper
+      .findAll('.container > *')
+      .find((el) => el.text().includes('v1.6.2 — Auto-Start fixes'))
+    expect(v162?.element.tagName).toBe('DETAILS')
+    // v1.6.3 does not change the score: the v1.6.1 card, which explains the score every 1.6.x app
     // uses, stays open below it.
     const v161 = wrapper
       .findAll('.container > *')
@@ -57,7 +64,7 @@ describe('Releases', () => {
   it('collapses every older version by default', () => {
     const wrapper = mount(Releases)
     const detailsEls = wrapper.findAll('details')
-    expect(detailsEls).toHaveLength(8) // v1.6, v1.5, v1.4, v1.3, v1.2, v1.1, v1.0.1, v1.0
+    expect(detailsEls).toHaveLength(9) // v1.6.2, v1.6, v1.5, v1.4, v1.3, v1.2, v1.1, v1.0.1, v1.0
     detailsEls.forEach((d) => expect(d.attributes('open')).toBeUndefined())
   })
 
@@ -72,6 +79,27 @@ describe('Releases', () => {
   })
 
   describe('claims that must stay accurate', () => {
+    // v1.6.3 (ADR-208, ADR-209): what the code change does, with its two limits. No outcome
+    // claim ("fixed", "never"): GPS noise or a run above 12 km/h can still start a drive.
+    it('states the v1.6.3 start and end rules with their limits', () => {
+      const card = mount(Releases)
+        .findAll('.container > *')
+        .find((el) => el.text().includes('v1.6.3 — Drives start and end where you do'))
+      const text = (card?.text() ?? '').replace(/\s+/g, ' ')
+      expect(text).toContain('December 2026')
+      expect(text).toContain('How the Efficiency Score is worked out is unchanged')
+      expect(text).toContain('faster than 12 km/h (about 7 mph), well above walking speed')
+      expect(text).toContain('at least 50 metres from where you set off')
+      expect(text).toContain('still counts from where you pulled away, as long as your phone')
+      expect(text).toContain('the drive now ends where the car stood. The walk is left out')
+      expect(text).toContain('the distance between the two parts is now added')
+      expect(text).toContain('On iPhone, Auto-Stop now always follows the speed of the drive')
+      expect(text).toContain('On Android, a drive is saved in the background')
+      expect(text).toContain('has to be started by hand')
+      expect(text).toContain('a slow last crawl into a parking space')
+      expect(text).not.toMatch(/\b(fixed|never starts|does not start|guarantee)/i)
+    })
+
     // v1.6.2 (docs analysis/Efficiver_AutoStart_RCA_1.6.2_v1.3.md): what the code change does,
     // in plain words. The iPhone "location paused while parked" change is deliberately not
     // claimed: it has only ever met an injected pause.
