@@ -38,7 +38,7 @@
     </div>
 
     <!-- v1.6.3 — Auto-Start and Auto-Stop. Every sentence states what the code change does
-         (docs Efficiver_AutoStart_Walks_And_Lost_Starts_DESIGN_v1.11.md, ADR-208, ADR-209), the
+         (docs Efficiver_AutoStart_Walks_And_Lost_Starts_DESIGN_v1.12.md, ADR-208, ADR-209), the
          same statements as the App Store and Play notes. Month set at the prod deploy. -->
     <Card class="mb-6 border-2 border-primary/30 shadow-md">
       <CardHeader>

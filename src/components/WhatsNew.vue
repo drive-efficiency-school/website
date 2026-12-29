@@ -111,7 +111,7 @@
         <ArrowRight class="size-4 transition-transform group-open:rotate-90" />
       </summary>
       <ul class="mt-4 space-y-2 text-muted-foreground list-disc list-inside">
-        <!-- v1.6.3 (docs Efficiver_AutoStart_Walks_And_Lost_Starts_DESIGN_v1.11.md, ADR-208). -->
+        <!-- v1.6.3 (docs Efficiver_AutoStart_Walks_And_Lost_Starts_DESIGN_v1.12.md, ADR-208). -->
         <li>
           New in 1.6.3: Auto-Start waits for more than walking speed, a drive counts from where you
           pulled away, and Auto-Stop ends it where the car was parked. Where GPS is poor, for
