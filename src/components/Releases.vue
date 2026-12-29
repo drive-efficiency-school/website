@@ -30,54 +30,115 @@
 <template>
   <div class="container mx-auto px-6 sm:px-8 py-12 sm:py-16 max-w-4xl">
     <div class="text-center mb-12">
-      <Badge variant="default" class="mb-4">CURRENT — v1.6.2</Badge>
+      <Badge variant="default" class="mb-4">CURRENT — v1.6.3</Badge>
       <h1 class="text-3xl md:text-4xl font-bold mb-3">Release notes</h1>
       <p class="text-lg text-muted-foreground">
         Every Efficiver release, in one place. Older entries are collapsed — tap to expand.
       </p>
     </div>
 
-    <!-- v1.6.2 — the Auto-Start fix release. Every sentence states what the code change does
-         (docs analysis/Efficiver_AutoStart_RCA_1.6.2_v1.3.md, causes 1, 2, 3, 4, 7, 8). The
-         iPhone "location paused while parked" change is NOT claimed: it has only ever met an
-         injected pause. Month set at the prod deploy. -->
+    <!-- v1.6.3 — Auto-Start and Auto-Stop. Every sentence states what the code change does
+         (docs Efficiver_AutoStart_Walks_And_Lost_Starts_DESIGN_v1.13.md, ADR-208, ADR-209), the
+         same statements as the App Store and Play notes. Month set at the prod deploy. -->
     <Card class="mb-6 border-2 border-primary/30 shadow-md">
       <CardHeader>
         <div class="flex justify-between items-baseline gap-4">
-          <CardTitle class="text-2xl">v1.6.2 — Auto-Start fixes</CardTitle>
-          <span class="text-sm text-muted-foreground whitespace-nowrap">November 2026</span>
+          <CardTitle class="text-2xl">v1.6.3 — Drives start and end where you do</CardTitle>
+          <span class="text-sm text-muted-foreground whitespace-nowrap">December 2026</span>
         </div>
       </CardHeader>
       <CardContent class="space-y-4 text-base">
         <p class="text-muted-foreground">
-          v1.6.2 fixes Auto-Start missing journeys after the first one. The Efficiency Score is
-          unchanged.
+          v1.6.3 changes when Auto-Start begins a drive and where Auto-Stop ends it. How the
+          Efficiency Score is worked out is unchanged.
         </p>
         <ul class="list-disc pl-6 space-y-2 text-muted-foreground">
           <li>
-            Auto-Start now stays ready whichever screen you leave the app on. Before, leaving the
-            app from Settings or Insights switched Auto-Start off until you opened the app again.
+            Auto-Start now waits until you go faster than 12 km/h (about 7 mph), well above walking
+            speed, for a few seconds and are at least 50 metres from where you set off.
           </li>
           <li>
-            When a drive ends, Efficiver gets ready for your next journey straight away — however
-            the drive was stopped, and also when the app is in the background.
+            The drive still counts from where you pulled away, as long as your phone already had a
+            GPS position there.
           </li>
           <li>
-            Auto-Start no longer waits for a very precise GPS position before it counts your speed,
-            so a phone in a pocket or a bag is less likely to hold the start back.
+            When Auto-Stop ends a drive after you have parked and walked away, the drive now ends
+            where the car stood. The walk is left out. Where GPS is poor, for example in covered
+            parking, the drive can end later and include some of the walk.
           </li>
-          <!-- iPhone only: RCA causes 3 and 8. -->
           <li>
-            On iPhone, Auto-Start comes back by itself when Location is set to Always again, and a
-            drive you have minimized now stops automatically when you park.
+            When Auto-Start continues your last drive, the distance between the two parts is now
+            added.
+          </li>
+          <!-- iPhone only: design rule 2.1 and ADR-209. -->
+          <li>
+            On iPhone, Auto-Stop now always follows the speed of the drive that is running, and a
+            drive is closed and saved in one step.
+          </li>
+          <!-- Android only: ADR-209. -->
+          <li>
+            On Android, a drive is saved in the background, so the screen does not wait for it.
+          </li>
+          <li>
+            Two things to know: a journey that never goes faster than 12 km/h has to be started by
+            hand, and a slow last crawl into a parking space, after a stop of 5 seconds or more, is
+            not counted.
           </li>
         </ul>
       </CardContent>
     </Card>
 
+    <!-- v1.6.2 — the Auto-Start fix release. Every sentence states what the code change does
+         (docs analysis/Efficiver_AutoStart_RCA_1.6.2_v1.3.md, causes 1, 2, 3, 4, 7, 8). The
+         iPhone "location paused while parked" change is NOT claimed: it has only ever met an
+         injected pause. Collapsed since v1.6.3. -->
+    <details class="mb-4 group">
+      <summary class="cursor-pointer">
+        <Card class="hover:border-primary/40 transition-colors">
+          <CardHeader>
+            <div class="flex justify-between items-center gap-4">
+              <CardTitle class="text-xl">v1.6.2 — Auto-Start fixes</CardTitle>
+              <div class="flex items-center gap-3">
+                <span class="text-sm text-muted-foreground whitespace-nowrap">November 2026</span>
+                <Plus class="size-5 text-muted-foreground group-open:hidden" />
+                <Minus class="size-5 text-primary hidden group-open:inline" />
+              </div>
+            </div>
+          </CardHeader>
+        </Card>
+      </summary>
+      <Card class="mt-2 ml-2 border-l-2 border-l-primary/30">
+        <CardContent class="pt-6 space-y-4 text-base">
+          <p class="text-muted-foreground">
+            v1.6.2 fixes Auto-Start missing journeys after the first one. The Efficiency Score is
+            unchanged.
+          </p>
+          <ul class="list-disc pl-6 space-y-2 text-muted-foreground">
+            <li>
+              Auto-Start now stays ready whichever screen you leave the app on. Before, leaving the
+              app from Settings or Insights switched Auto-Start off until you opened the app again.
+            </li>
+            <li>
+              When a drive ends, Efficiver gets ready for your next journey straight away — however
+              the drive was stopped, and also when the app is in the background.
+            </li>
+            <li>
+              Auto-Start no longer waits for a very precise GPS position before it counts your
+              speed, so a phone in a pocket or a bag is less likely to hold the start back.
+            </li>
+            <!-- iPhone only: RCA causes 3 and 8. -->
+            <li>
+              On iPhone, Auto-Start comes back by itself when Location is set to Always again, and a
+              drive you have minimized now stops automatically when you park.
+            </li>
+          </ul>
+        </CardContent>
+      </Card>
+    </details>
+
     <!-- v1.6.1 — every sentence comes from the 1.6.1 truth sheet (ADR-200 revision 6), the
          same text as the App Store and Play notes. Dated at the prod deploy. Stays open under
-         v1.6.2: it explains the score every 1.6.x app uses. -->
+         v1.6.3: it explains the score every 1.6.x app uses. -->
     <Card class="mb-6 border-2 border-primary/30 shadow-md">
       <CardHeader>
         <div class="flex justify-between items-baseline gap-4">
