@@ -498,7 +498,8 @@
           </li>
           <li>
             <strong>Auto-Stop Drive:</strong> Automatically end tracking when the vehicle has stood
-            for 2 to 5 minutes; a walk away from the parked car is left out
+            for 2 to 5 minutes; a walk away from the parked car is left out. Where GPS is poor, for
+            example in covered parking, the drive can end later and include some of the walk.
           </li>
           <li>
             <strong>Auto-Track Drive:</strong> Background-log a drive when you start it from
@@ -784,7 +785,8 @@
           <li>
             <strong>v1.6.3 (December 2026):</strong> Auto-Start waits for more than 12 km/h (about 7
             mph) and 50 metres, and the drive still counts from where you pulled away; Auto-Stop
-            ends the drive where the car was parked
+            ends the drive where the car was parked. Where GPS is poor, for example in covered
+            parking, the drive can end later and include some of the walk.
           </li>
           <!-- v1.6.2 (the Auto-Start fix release). Month set at the prod deploy. -->
           <li>

@@ -63,7 +63,8 @@
           </li>
           <li>
             When Auto-Stop ends a drive after you have parked and walked away, the drive now ends
-            where the car stood. The walk is left out.
+            where the car stood. The walk is left out. Where GPS is poor, for example in covered
+            parking, the drive can end later and include some of the walk.
           </li>
           <li>
             When Auto-Start continues your last drive, the distance between the two parts is now

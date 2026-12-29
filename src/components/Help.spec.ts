@@ -284,6 +284,9 @@ describe('Help', () => {
         text.indexOf('v1.6.2 (November 2026):')
       )
       expect(text).toContain('waits for more than 12 km/h (about 7 mph) and 50 metres')
+      expect(text).toContain(
+        'ends the drive where the car was parked. Where GPS is poor, for example in covered parking, the drive can end later and include some of the walk.'
+      )
     })
 
     // The rule the two apps share (ADR-208): the settings list and the troubleshooting answer
@@ -295,7 +298,7 @@ describe('Help', () => {
         'A journey that never goes faster than 12 km/h (about 7 mph) has to be'
       )
       expect(text).toContain(
-        'stood for 2 to 5 minutes; a walk away from the parked car is left out'
+        'stood for 2 to 5 minutes; a walk away from the parked car is left out. Where GPS is poor, for example in covered parking, the drive can end later and include some of the walk.'
       )
     })
 

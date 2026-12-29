@@ -79,7 +79,7 @@ describe('Releases', () => {
   })
 
   describe('claims that must stay accurate', () => {
-    // v1.6.3 (ADR-208, ADR-209): what the code change does, with its two limits. No outcome
+    // v1.6.3 (ADR-208, ADR-209): what the code change does, with its limits. No outcome
     // claim ("fixed", "never"): GPS noise or a run above 12 km/h can still start a drive.
     it('states the v1.6.3 start and end rules with their limits', () => {
       const card = mount(Releases)
@@ -91,7 +91,9 @@ describe('Releases', () => {
       expect(text).toContain('faster than 12 km/h (about 7 mph), well above walking speed')
       expect(text).toContain('at least 50 metres from where you set off')
       expect(text).toContain('still counts from where you pulled away, as long as your phone')
-      expect(text).toContain('the drive now ends where the car stood. The walk is left out')
+      expect(text).toContain(
+        'the drive now ends where the car stood. The walk is left out. Where GPS is poor, for example in covered parking, the drive can end later and include some of the walk.'
+      )
       expect(text).toContain('the distance between the two parts is now added')
       expect(text).toContain('On iPhone, Auto-Stop now always follows the speed of the drive')
       expect(text).toContain('On Android, a drive is saved in the background')

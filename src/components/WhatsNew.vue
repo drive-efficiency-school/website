@@ -114,7 +114,8 @@
         <!-- v1.6.3 (docs Efficiver_AutoStart_Walks_And_Lost_Starts_DESIGN_v1.10.md, ADR-208). -->
         <li>
           New in 1.6.3: Auto-Start waits for more than walking speed, a drive counts from where you
-          pulled away, and Auto-Stop ends it where the car was parked.
+          pulled away, and Auto-Stop ends it where the car was parked. Where GPS is poor, for
+          example in covered parking, the drive can end later and include some of the walk.
         </li>
         <!-- v1.6.2 (docs analysis/Efficiver_AutoStart_RCA_1.6.2_v1.3.md, causes 1, 2, 4). -->
         <li>

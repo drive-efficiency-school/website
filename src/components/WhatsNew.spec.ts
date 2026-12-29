@@ -53,9 +53,11 @@ describe('WhatsNew', () => {
 
   it('leads the disclosure with the v1.6.3 and v1.6.2 Auto-Start lines', () => {
     const wrapper = mount(WhatsNew)
-    const items = wrapper.findAll('details li').map((li) => li.text())
+    const items = wrapper.findAll('details li').map((li) => li.text().replace(/\s+/g, ' '))
     expect(items[0]).toContain('New in 1.6.3: Auto-Start waits for more than walking speed')
-    expect(items[0]).toContain('Auto-Stop ends it where the car was parked')
+    expect(items[0]).toContain(
+      'Auto-Stop ends it where the car was parked. Where GPS is poor, for example in covered parking, the drive can end later and include some of the walk.'
+    )
     expect(items[1]).toContain(
       'New in 1.6.2: Auto-Start stays ready for your next journey whichever screen you leave the app on'
     )
