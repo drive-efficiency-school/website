@@ -81,7 +81,7 @@
           </li>
           <li>
             Two things to know: a journey that never goes faster than 12 km/h has to be started by
-            hand, and a slow last crawl into a parking space, after a stop of 10 seconds or more, is
+            hand, and a slow last crawl into a parking space, after a stop of 5 seconds or more, is
             not counted.
           </li>
         </ul>

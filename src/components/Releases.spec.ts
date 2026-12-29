@@ -98,7 +98,9 @@ describe('Releases', () => {
       expect(text).toContain('On iPhone, Auto-Stop now always follows the speed of the drive')
       expect(text).toContain('On Android, a drive is saved in the background')
       expect(text).toContain('has to be started by hand')
-      expect(text).toContain('a slow last crawl into a parking space')
+      expect(text).toContain(
+        'a slow last crawl into a parking space, after a stop of 5 seconds or more, is not counted'
+      )
       expect(text).not.toMatch(/\b(fixed|never starts|does not start|guarantee)/i)
     })
 
