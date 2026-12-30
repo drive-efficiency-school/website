@@ -40,7 +40,7 @@ describe('WhatsNew', () => {
     expect(wrapper.emitted('navigate')).toEqual([['releases']])
   })
 
-  // v1.7 (truth sheet T1–T8, owner-approved 2026-11-07). The 1.6 and 1.6.1 content moved to
+  // v1.7 (truth sheet T1–T8, owner-approved 2026-11-07). The 1.6 to 1.6.3 content lives on
   // the Releases page, where Releases.spec pins every one of its claims.
   it('announces v1.7 in the badge and heading, and no older version', () => {
     const text = mount(WhatsNew).text()
