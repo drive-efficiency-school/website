@@ -334,7 +334,8 @@
             <em>iOS Settings → Privacy &amp; Security → Location Services → Efficiver</em>. On
             Android, set Location to <em>Allow all the time</em> and grant
             <em>Physical activity</em> in
-            <em>Android Settings → Apps → Efficiver → Permissions</em>.
+            <em>Android Settings → Apps → Efficiver → Permissions</em>. A journey that never goes
+            faster than 12 km/h (about 7 mph) has to be started by hand.
           </dd>
 
           <dt class="font-semibold">Engine detection not working properly</dt>
@@ -491,9 +492,15 @@
             strict the mistake rings and voice are; the score is the same at every level
           </li>
           <li>
-            <strong>Auto-Start Drive:</strong> Automatically begin tracking when vehicle moves
+            <strong>Auto-Start Drive:</strong> Automatically begin tracking when you go faster than
+            12 km/h (about 7 mph) for a few seconds and are at least 50 metres from where you set
+            off; the drive counts from where you pulled away
           </li>
-          <li><strong>Auto-Stop Drive:</strong> Automatically end tracking when vehicle stops</li>
+          <li>
+            <strong>Auto-Stop Drive:</strong> Automatically end tracking when the vehicle has stood
+            for 2 to 5 minutes; a walk away from the parked car is left out. Where GPS is poor, for
+            example in covered parking, the drive can end later and include some of the walk.
+          </li>
           <li>
             <strong>Auto-Track Drive:</strong> Background-log a drive when you start it from
             Efficient Route in Apple/Google Maps
@@ -789,6 +796,13 @@
             end are shared; Trends settings apply when you go back to Trends; on Android, Minimum
             drive distance applies to Trends and the savings projection, and Trends settings are
             part of Efficiver Pro
+          </li>
+          <!-- v1.6.3 (Auto-Start and Auto-Stop, ADR-208 and ADR-209). Month set at the prod deploy. -->
+          <li>
+            <strong>v1.6.3 (December 2026):</strong> Auto-Start waits for more than 12 km/h (about 7
+            mph) and 50 metres, and the drive still counts from where you pulled away; Auto-Stop
+            ends the drive where the car was parked. Where GPS is poor, for example in covered
+            parking, the drive can end later and include some of the walk.
           </li>
           <!-- v1.6.2 (the Auto-Start fix release). Month set at the prod deploy. -->
           <li>

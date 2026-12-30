@@ -114,7 +114,7 @@
         <span>More improvements in 1.7</span>
         <ArrowRight class="size-4 transition-transform group-open:rotate-90" />
       </summary>
-      <!-- The 1.6 and 1.6.1 improvements live on the Releases page's entries for those
+      <!-- The 1.6 to 1.6.3 improvements live on the Releases page's entries for those
            versions. T6 — iOS a14a7dd (B4), Android fa7df54 (C4); T7 — Android fa7df54 (C4);
            T8 — Android 6547768 (C3), said plainly per the owner (2026-11-07). -->
       <ul class="mt-4 space-y-2 text-muted-foreground list-disc list-inside">

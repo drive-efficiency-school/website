@@ -313,10 +313,13 @@ describe('Help', () => {
       expect(text).not.toContain('1=Beginner')
     })
 
-    it('lists v1.6.1 under Recently Shipped, after v1.7 and v1.6.2 and before v1.6', () => {
+    it('lists v1.6.1 under Recently Shipped, after v1.7, v1.6.3 and v1.6.2 and before v1.6', () => {
       const text = mount(Help).text()
       expect(text).toContain('v1.6.1 (October 2026):')
       expect(text.indexOf('v1.7 (November 2026):')).toBeLessThan(
+        text.indexOf('v1.6.1 (October 2026):')
+      )
+      expect(text.indexOf('v1.6.3 (December 2026):')).toBeLessThan(
         text.indexOf('v1.6.1 (October 2026):')
       )
       expect(text.indexOf('v1.6.2 (November 2026):')).toBeLessThan(
@@ -335,7 +338,7 @@ describe('Help', () => {
         'v1.7 (November 2026): optional Efficiver Pro, a monthly or annual subscription in the app'
       )
       expect(text.indexOf('v1.7 (November 2026):')).toBeLessThan(
-        text.indexOf('v1.6.2 (November 2026):')
+        text.indexOf('v1.6.3 (December 2026):')
       )
       expect(text).toContain(
         'only drives on duty from start to end are shared; Trends settings apply when you go back to Trends'
@@ -345,8 +348,33 @@ describe('Help', () => {
       )
     })
 
-    // v1.6.2 (the Auto-Start fix release), carried forward into 1.7: second, under v1.7.
-    it('lists v1.6.2 under v1.7 in Recently Shipped, with the Auto-Start fix', () => {
+    // v1.6.3 (Auto-Start and Auto-Stop), carried forward into 1.7: second, under v1.7.
+    it('lists v1.6.3 under v1.7 in Recently Shipped, with the new start and end', () => {
+      const text = mount(Help).text().replace(/\s+/g, ' ')
+      expect(text).toContain('v1.6.3 (December 2026):')
+      expect(text.indexOf('v1.6.3 (December 2026):')).toBeLessThan(
+        text.indexOf('v1.6.2 (November 2026):')
+      )
+      expect(text).toContain('waits for more than 12 km/h (about 7 mph) and 50 metres')
+      expect(text).toContain(
+        'ends the drive where the car was parked. Where GPS is poor, for example in covered parking, the drive can end later and include some of the walk.'
+      )
+    })
+
+    // The rule the two apps share (ADR-208): the settings list and the troubleshooting answer
+    // must give the same number.
+    it('gives the 12 km/h start rule in the settings list and in troubleshooting', () => {
+      const text = mount(Help).text().replace(/\s+/g, ' ')
+      expect(text).toContain('Automatically begin tracking when you go faster than 12 km/h')
+      expect(text).toContain(
+        'A journey that never goes faster than 12 km/h (about 7 mph) has to be'
+      )
+      expect(text).toContain(
+        'stood for 2 to 5 minutes; a walk away from the parked car is left out. Where GPS is poor, for example in covered parking, the drive can end later and include some of the walk.'
+      )
+    })
+
+    it('lists v1.6.2 above v1.6.1 under Recently Shipped, with the Auto-Start fix', () => {
       const text = mount(Help).text()
       expect(text).toContain('v1.6.2 (November 2026):')
       expect(text.indexOf('v1.6.2 (November 2026):')).toBeLessThan(

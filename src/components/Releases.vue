@@ -119,10 +119,72 @@
       </CardContent>
     </Card>
 
+    <!-- v1.6.3 — Auto-Start and Auto-Stop. Every sentence states what the code change does
+         (docs Efficiver_AutoStart_Walks_And_Lost_Starts_DESIGN_v1.13.md, ADR-208, ADR-209), the
+         same statements as the App Store and Play notes. Text unchanged from the live 1.6.3 site;
+         collapsed since v1.7. -->
+    <details class="mb-4 group">
+      <summary class="cursor-pointer">
+        <Card class="hover:border-primary/40 transition-colors">
+          <CardHeader>
+            <div class="flex justify-between items-center gap-4">
+              <CardTitle class="text-xl">v1.6.3 — Drives start and end where you do</CardTitle>
+              <div class="flex items-center gap-3">
+                <span class="text-sm text-muted-foreground whitespace-nowrap">December 2026</span>
+                <Plus class="size-5 text-muted-foreground group-open:hidden" />
+                <Minus class="size-5 text-primary hidden group-open:inline" />
+              </div>
+            </div>
+          </CardHeader>
+        </Card>
+      </summary>
+      <Card class="mt-2 ml-2 border-l-2 border-l-primary/30">
+        <CardContent class="pt-6 space-y-4 text-base">
+          <p class="text-muted-foreground">
+            v1.6.3 changes when Auto-Start begins a drive and where Auto-Stop ends it. How the
+            Efficiency Score is worked out is unchanged.
+          </p>
+          <ul class="list-disc pl-6 space-y-2 text-muted-foreground">
+            <li>
+              Auto-Start now waits until you go faster than 12 km/h (about 7 mph), well above
+              walking speed, for a few seconds and are at least 50 metres from where you set off.
+            </li>
+            <li>
+              The drive still counts from where you pulled away, as long as your phone already had a
+              GPS position there.
+            </li>
+            <li>
+              When Auto-Stop ends a drive after you have parked and walked away, the drive now ends
+              where the car stood. The walk is left out. Where GPS is poor, for example in covered
+              parking, the drive can end later and include some of the walk.
+            </li>
+            <li>
+              When Auto-Start continues your last drive, the distance between the two parts is now
+              added.
+            </li>
+            <!-- iPhone only: design rule 2.1 and ADR-209. -->
+            <li>
+              On iPhone, Auto-Stop now always follows the speed of the drive that is running, and a
+              drive is closed and saved in one step.
+            </li>
+            <!-- Android only: ADR-209. -->
+            <li>
+              On Android, a drive is saved in the background, so the screen does not wait for it.
+            </li>
+            <li>
+              Two things to know: a journey that never goes faster than 12 km/h has to be started by
+              hand, and a slow last crawl into a parking space, after a stop of 5 seconds or more,
+              is not counted.
+            </li>
+          </ul>
+        </CardContent>
+      </Card>
+    </details>
+
     <!-- v1.6.2 — the Auto-Start fix release. Every sentence states what the code change does
          (docs analysis/Efficiver_AutoStart_RCA_1.6.2_v1.3.md, causes 1, 2, 3, 4, 7, 8). The
          iPhone "location paused while parked" change is NOT claimed: it has only ever met an
-         injected pause. Text unchanged from the live 1.6.2 site; collapsed since v1.7. -->
+         injected pause. Text unchanged from the live 1.6.2 site; collapsed since v1.6.3. -->
     <details class="mb-4 group">
       <summary class="cursor-pointer">
         <Card class="hover:border-primary/40 transition-colors">
@@ -168,8 +230,8 @@
     </details>
 
     <!-- v1.6.1 — every sentence comes from the 1.6.1 truth sheet (ADR-200 revision 6), the
-         same text as the App Store and Play notes. Collapsed since v1.7 (1.6.2 had kept it open
-         as the score explainer; 1.7 is a feature release, so it collapses like the rest). -->
+         same text as the App Store and Play notes. Collapsed since v1.7 (1.6.2 and 1.6.3 had kept it
+         open as the score explainer; 1.7 is a feature release, so it collapses like the rest). -->
     <details class="mb-4 group">
       <summary class="cursor-pointer">
         <Card class="hover:border-primary/40 transition-colors">
